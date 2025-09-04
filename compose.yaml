@@ -1,0 +1,12 @@
+services:
+  aoap-api-gateway:
+    image: aoap-api-gateway
+    container_name: aoap-api-gateway
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    env_file:
+      - .env
+    ports:
+      - ${PORT}:${PORT}
+    restart: unless-stopped
