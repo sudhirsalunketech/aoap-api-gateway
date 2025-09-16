@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/api/auth",
+    "serviceName": "auth"
+  },
+  {
+    "path": "/api/booking",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/payment",
+    "serviceName": "payment"
+  },
+  {
+    "path": "/api/maintenance",
+    "serviceName": "maintenance"
+  },
+  {
+    "path": "/api/notification",
+    "serviceName": "notification"
+  },
+  {
+    "path": "/api/reporting",
+    "serviceName": "reporting"
+  },
+  {
+    "path": "/api/connector",
+    "serviceName": "connector"
+  }
+]

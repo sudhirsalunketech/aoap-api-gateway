@@ -1,0 +1,7 @@
+[
+  {
+    "method": "GET",
+    "route": "/booking/health",
+    "permissions": ["public"]
+  }
+]

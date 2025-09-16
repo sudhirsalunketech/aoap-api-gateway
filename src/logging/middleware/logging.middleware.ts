@@ -1,0 +1,54 @@
+import { LoggingRepo } from '@aoap/aoap-data-layer';
+import { Injectable, NestMiddleware } from '@nestjs/common';
+import { NextFunction, Request, Response } from 'express';
+
+// Sanitize headers to avoid logging sensitive info like Authorization tokens
+const sanitizeHeaders = (headers: Record<string, any>) => {
+  const sanitized = { ...headers };
+  if (sanitized.authorization) {
+    sanitized.authorization = '[REDACTED]';
+  }
+  if (sanitized.cookie) {
+    sanitized.cookie = '[REDACTED]';
+  }
+  return sanitized;
+};
+
+@Injectable()
+export class LoggingMiddleware implements NestMiddleware {
+  constructor(private readonly loggingRepo: LoggingRepo) {}
+
+  use(req: Request, res: Response, next: NextFunction) {
+    const { ip, method, path: url } = req;
+    const userAgent = req.get('user-agent') || '';
+
+    // The 'finish' event is emitted when the response has been sent
+    res.on('finish', () => {
+      const { statusCode } = res;
+
+      const logData = {
+        timestamp: new Date(),
+        ip,
+        method,
+        path: url,
+        statusCode,
+        userId: req.user?.sub, // 'sub' from JWT payload
+        role: req.user?.role,
+        serviceName: req.serviceName, // Attached by our ProxyMiddleware
+        userAgent,
+        headers: sanitizeHeaders(req.headers),
+      };
+
+      this.loggingRepo
+        .createLog(logData)
+        .then(() =>
+          console.log('[LoggingMiddleware] Request logged successfully.'),
+        )
+        .catch((err) =>
+          console.error('[LoggingMiddleware] Failed to log request:', err),
+        );
+    });
+
+    next();
+  }
+}

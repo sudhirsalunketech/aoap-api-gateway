@@ -1,0 +1,113 @@
+import { hasPermission } from '@/auth/utils/permissions.util';
+import { AppConfigService } from '@/config/appConfig.service';
+import { Injectable, NestMiddleware } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
+import { NextFunction, Request, Response } from 'express';
+
+// Add a custom property 'user' to the Express Request type
+declare global {
+  namespace Express {
+    interface Request {
+      user?: any;
+      serviceName?: string;
+    }
+  }
+}
+
+@Injectable()
+export class AuthMiddleware implements NestMiddleware {
+  constructor(
+    private readonly jwtService: JwtService,
+    private readonly appConfigService: AppConfigService,
+  ) {}
+
+  async use(req: Request, res: Response, next: NextFunction) {
+    console.log(
+      `[AuthMiddleware] Checking auth for: ${req.method} ${req.path}`,
+    );
+
+    // --- Logic to find the matching service and its RBAC rules ---
+    const routeConfig = this.appConfigService
+      .getRoutes()
+      .find((route) => req.path.startsWith(route.path));
+    if (!routeConfig) {
+      // If no service route matches, let it fall through to the proxy's 404 handler
+      return next();
+    }
+
+    req.serviceName = routeConfig.serviceName;
+
+    const serviceRbacRules = this.appConfigService.getRbacRules(
+      routeConfig.serviceName,
+    );
+    const requestPathInService = req.path.replace(routeConfig.path, '') || '/';
+
+    const rule = serviceRbacRules?.find(
+      (r) =>
+        (r.route === requestPathInService || r.route === '*') &&
+        r.method === req.method,
+    );
+
+    // --- Check if the route is public ---
+    if (rule && rule.permissions.includes('public')) {
+      console.log(`[AuthMiddleware] Route is public. Allowing access.`);
+      return next(); // This is a public route, skip JWT check
+    }
+
+    // --- If not public, perform JWT validation ---
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      console.log('[AuthMiddleware] FAILED: No Bearer token provided.');
+      return res.status(401).json({ message: 'Unauthorized: Missing token' });
+    }
+
+    const token = authHeader.split(' ')[1];
+
+    try {
+      const payload = await this.jwtService.verifyAsync(token);
+      // Attach user payload to the request for the next middleware (RBAC)
+      req.user = payload;
+      console.log(
+        `[AuthMiddleware] SUCCESS: Token validated for user: ${payload.sub}`,
+      );
+
+      if (!rule) {
+        // This means the route is not defined in our RBAC config, so we deny access by default.
+        console.log(
+          `[RBAC] FAILED: No RBAC rule found for ${req.method} ${requestPathInService}. Access denied.`,
+        );
+        return res.status(403).json({
+          message: 'Forbidden: No permission rule defined for this route.',
+        });
+      }
+
+      const userHasPermission = hasPermission(
+        req.user.permissions,
+        rule.permissions,
+      );
+
+      if (!userHasPermission) {
+        console.log(
+          `[RBAC] FAILED: User '${req.user.sub}' does not have required permissions.`,
+        );
+        console.log(` - Required: [${rule.permissions.join(', ')}]`);
+        console.log(` - User has: [${req.user.permissions.join(', ')}]`);
+        return res
+          .status(403)
+          .json({ message: 'Forbidden: Insufficient permissions.' });
+      }
+
+      console.log(
+        `[RBAC] SUCCESS: User '${req.user.sub}' has required permissions.`,
+      );
+
+      next();
+    } catch (error) {
+      console.log(
+        `[AuthMiddleware] FAILED: Token validation error: ${error.message}`,
+      );
+      return res.status(401).json({ message: 'Unauthorized: Invalid token' });
+    }
+  }
+}
