@@ -15,8 +15,10 @@ export class ProxyMiddleware implements NestMiddleware {
       const proxy = createProxyMiddleware({
         target: targetRoute.target,
         changeOrigin: true,
-        pathRewrite: {
-          [`^${targetRoute.path}`]: '',
+        pathRewrite: (path, req) => {
+          const serviceSpecificPrefix = targetRoute.path.replace('/api', '');
+          const newPath = path.replace(serviceSpecificPrefix, '');
+          return newPath;
         },
         on: {
           proxyReq: (proxyReq, req, res) => {

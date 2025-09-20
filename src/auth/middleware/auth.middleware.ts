@@ -40,7 +40,8 @@ export class AuthMiddleware implements NestMiddleware {
     const serviceRbacRules = this.appConfigService.getRbacRules(
       routeConfig.serviceName,
     );
-    const requestPathInService = req.path.replace(routeConfig.path, '') || '/';
+    const serviceSpecificPrefix = routeConfig.path.replace('/api', '');
+    const requestPathInService = req.path.replace(serviceSpecificPrefix, '');
 
     const rule = serviceRbacRules?.find(
       (r) =>
