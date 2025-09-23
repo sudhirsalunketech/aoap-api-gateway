@@ -1,98 +1,181 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# AOAP API Gateway
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+This service is the single, public-facing entry point for the AOAP microservices ecosystem. It is responsible for routing, security, and auditing all incoming traffic before it reaches any internal backend service.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## ✨ Core Concepts
 
-## Description
+This gateway is designed to be minimal, stateless, and highly configurable. Its primary responsibilities are:
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- **Request Routing**: Intelligently forwards incoming requests to the appropriate downstream microservice based on URL path prefixes.
+- **JWT Authentication**: Validates `Bearer` tokens on all protected routes, rejecting any unauthorized or invalid requests.
+- **Role-Based Access Control (RBAC)**: Enforces fine-grained permissions for every route by checking user roles against a centralized, JSON-based configuration.
+- **Audit Logging**: Logs metadata for every incoming request (successful or not) to a MongoDB database for security and monitoring.
+- **Centralized Configuration**: All routing and RBAC rules are managed in simple JSON files, allowing for changes without code deployments.
 
-## Project setup
+---
 
-```bash
-$ npm install
-```
+## 📚 Table of Contents
 
-## Compile and run the project
+1. [Setup & Local Development](#-setup--local-development)
+2. [Testing the Full Flow with `curl`](#-testing-the-full-flow-with-curl)
+3. [Contributing: Adding a New Service](#-contributing-adding-a-new-service)
+4. [Core Architectural Principles](#️-core-architectural-principles)
 
-```bash
-# development
-$ npm run start
+---
 
-# watch mode
-$ npm run start:dev
+## 🚀 Setup & Local Development
 
-# production mode
-$ npm run start:prod
-```
+Follow these steps to get the API Gateway running on your local machine for development and testing.
 
-## Run tests
+### 1. Prerequisites
+
+Before you begin, ensure you have the following running:
+
+- **Node.js** (v22.19.0)
+- **MongoDB**: The gateway requires a running MongoDB instance for audit logging.
+- **Mock Services**: At least the `aoap-auth-ums-service` is needed to test the authentication flow.
+
+### 2. Installation
+
+Clone the repository and install the necessary dependencies.
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://gitlab.com/aoap/aoap-api-gateway.git
+cd aoap-api-gateway
+npm install
 ```
 
-## Deployment
+### 3. Environment Configuration
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+The gateway is configured using environment variables. Create a `.env` file in the root of the project by copying the example file.
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+cp .env.example .env
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Now, edit the `.env` file with your local configuration.
 
-## Resources
+`.env`:
 
-Check out a few resources that may come in handy when working with NestJS:
+```
+NODE_ENV=development
+PORT=9090
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# IMPORTANT: This MUST match the private key used by your authentication service to sign the tokens.
+JWT_PUBLIC_KEY_PATH="keys/public.key" # same as in aoap-auth-ums-service
 
-## Support
+MONGO_URI="mongodb://username:password@localhost:27017/gateway?authSource=admin"
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+ALLOWED_ORIGINS="*"
+ALLOWED_HEADERS="Content-Type,Authorization"
 
-## Stay in touch
+# Service URLs for Microservices
+AUTH_URL=http://localhost:9191
+BOOKING_URL=http://localhost:9292
+PAYMENT_URL=http://localhost:9393
+MAINTENANCE_URL=http://localhost:9494
+NOTIFICATION_URL=http://localhost:9595
+REPORTING_URL=http://localhost:9696
+CONNECTOR_URL=http://localhost:9797
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### 4. Running the Gateway
 
-## License
+Start the gateway in development mode, which supports hot-reloading.
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+```bash
+npm run start:dev
+```
+
+The API Gateway should now be running, typically on port `3000`.
+
+---
+
+## 🧪 Testing the Full Flow with `curl`
+
+You can test the entire security and routing pipeline using `curl`. Make sure the API Gateway and the `aoap-auth-ums-service` are running.
+
+**1. Attempt to access a protected route (should fail with 401)**
+
+```bash
+curl -i http://localhost:9090/api/auth/login
+
+# Expected Response: HTTP/1.1 401 Unauthorized
+```
+
+**2. Log in via the public `/login` route to get a token**
+
+```bash
+# This sends a request through the gateway to the auth service
+curl -s -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin"}' \
+  http://localhost:9090/api/auth/login
+
+# Expected Response: HTTP/1.1 200 OK
+```
+
+**3. Access the protected route with the token (should succeed)**
+
+```bash
+curl -i -H "Authorization: Bearer $TOKEN" http://localhost:9090/api/auth/protected
+
+# Expected Response: HTTP/1.1 200 OK
+```
+
+---
+
+## 🛠️ Contributing: Adding a New Service
+
+Onboarding a new downstream microservice is a configuration-only change and is the most common contribution.
+
+### Step 1: Create the RBAC Configuration File
+
+Create a new JSON file in the `config/` directory named after the `serviceName` from the step above (e.g., `new-cool-service.json`). This file defines the permissions for every route in that service.
+
+`config/new-cool-service.json`:
+
+```json
+[
+  {
+    "method": "GET",
+    "route": "/api/health",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/items",
+    "permissions": ["new-cool-service.items.read", "new-cool-service.*"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/items",
+    "permissions": ["new-cool-service.items.write", "new-cool-service.*"]
+  }
+]
+```
+
+### Step 2: Restart the API Gateway
+
+Restart the gateway process to load the new configuration files.
+
+```bash
+# Press Ctrl+C in the terminal and then:
+npm run start:dev
+```
+
+The gateway will now automatically route and protect the endpoints for your new service.
+
+---
+
+## ⚖️ Core Architectural Principles
+
+To ensure the gateway remains fast, secure, and maintainable, adhere to these principles.
+
+> **RULE:** The API Gateway **MUST NOT** contain any business logic. Its sole purpose is to handle cross-cutting concerns like routing, authentication, and logging.
+
+- **Stateless and Minimal**: The gateway should never store session state. Every request should be treated independently, relying on the information within the request itself (like a JWT) to make decisions.
+
+- **Configuration-Driven**: All routing and permission logic is loaded from the `/config` directory at startup. To change routing or permissions, you should only need to modify these JSON files, not the gateway's source code.
+
+- **Middleware-First Architecture**: The gateway's functionality is composed of a strict chain of middleware that executes in a specific order for every request: `Logging` → `Authentication/RBAC` → `Proxying`. This makes the request flow predictable and easy to debug.

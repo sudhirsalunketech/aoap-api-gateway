@@ -14,6 +14,47 @@ const sanitizeHeaders = (headers: Record<string, any>) => {
   return sanitized;
 };
 
+// Dependent
+// @Injectable()
+// export class LoggingMiddleware implements NestMiddleware {
+//   constructor(private readonly loggingRepo: LoggingRepo) {}
+
+//   use(req: Request, res: Response, next: NextFunction) {
+//     const { ip, method, path: url } = req;
+//     const userAgent = req.get('user-agent') || '';
+
+//     // The 'finish' event is emitted when the response has been sent
+//     res.on('finish', () => {
+//       const { statusCode } = res;
+
+//       const logData = {
+//         timestamp: new Date(),
+//         ip,
+//         method,
+//         path: url,
+//         statusCode,
+//         userId: req.user?.sub, // 'sub' from JWT payload
+//         role: req.user?.role,
+//         serviceName: req.serviceName, // Attached by our ProxyMiddleware
+//         userAgent,
+//         headers: sanitizeHeaders(req.headers),
+//       };
+
+//       this.loggingRepo
+//         .createLog(logData)
+//         .then(() =>
+//           console.log('[LoggingMiddleware] Request logged successfully.'),
+//         )
+//         .catch((err) =>
+//           console.error('[LoggingMiddleware] Failed to log request:', err),
+//         );
+//     });
+
+//     next();
+//   }
+// }
+
+// Fallback
 @Injectable()
 export class LoggingMiddleware implements NestMiddleware {
   constructor(private readonly loggingRepo: LoggingRepo) {}
@@ -22,7 +63,6 @@ export class LoggingMiddleware implements NestMiddleware {
     const { ip, method, path: url } = req;
     const userAgent = req.get('user-agent') || '';
 
-    // The 'finish' event is emitted when the response has been sent
     res.on('finish', () => {
       const { statusCode } = res;
 
@@ -32,20 +72,28 @@ export class LoggingMiddleware implements NestMiddleware {
         method,
         path: url,
         statusCode,
-        userId: req.user?.sub, // 'sub' from JWT payload
+        userId: req.user?.sub,
         role: req.user?.role,
-        serviceName: req.serviceName, // Attached by our ProxyMiddleware
+        serviceName: req.serviceName,
         userAgent,
         headers: sanitizeHeaders(req.headers),
       };
 
       this.loggingRepo
         .createLog(logData)
-        .then(() =>
-          console.log('[LoggingMiddleware] Request logged successfully.'),
-        )
+        .then((logEntry) => {
+          // Only log to the console if the database operation was actually successful
+          if (logEntry) {
+            console.log(
+              '[LoggingMiddleware] Request logged successfully to database.',
+            );
+          }
+        })
         .catch((err) =>
-          console.error('[LoggingMiddleware] Failed to log request:', err),
+          console.error(
+            '[LoggingMiddleware] An unexpected error occurred while trying to log request:',
+            err,
+          ),
         );
     });
 
