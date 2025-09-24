@@ -139,17 +139,17 @@ Create a new JSON file in the `config/` directory named after the `serviceName` 
 [
   {
     "method": "GET",
-    "route": "/api/health",
+    "route": "/api/new-cool-service/health",
     "permissions": ["public"]
   },
   {
     "method": "GET",
-    "route": "/api/items",
+    "route": "/api/new-cool-service/items",
     "permissions": ["new-cool-service.items.read", "new-cool-service.*"]
   },
   {
     "method": "POST",
-    "route": "/api/items",
+    "route": "/api/new-cool-service/items",
     "permissions": ["new-cool-service.items.write", "new-cool-service.*"]
   }
 ]
