@@ -1,93 +1,181 @@
-# aoap-api-gateway
+# AOAP API Gateway
 
+This service is the single, public-facing entry point for the AOAP microservices ecosystem. It is responsible for routing, security, and auditing all incoming traffic before it reaches any internal backend service.
 
+## ✨ Core Concepts
 
-## Getting started
+This gateway is designed to be minimal, stateless, and highly configurable. Its primary responsibilities are:
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **Request Routing**: Intelligently forwards incoming requests to the appropriate downstream microservice based on URL path prefixes.
+- **JWT Authentication**: Validates `Bearer` tokens on all protected routes, rejecting any unauthorized or invalid requests.
+- **Role-Based Access Control (RBAC)**: Enforces fine-grained permissions for every route by checking user roles against a centralized, JSON-based configuration.
+- **Audit Logging**: Logs metadata for every incoming request (successful or not) to a MongoDB database for security and monitoring.
+- **Centralized Configuration**: All routing and RBAC rules are managed in simple JSON files, allowing for changes without code deployments.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## 📚 Table of Contents
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+1. [Setup & Local Development](#-setup--local-development)
+2. [Testing the Full Flow with `curl`](#-testing-the-full-flow-with-curl)
+3. [Contributing: Adding a New Service](#-contributing-adding-a-new-service)
+4. [Core Architectural Principles](#️-core-architectural-principles)
+
+---
+
+## 🚀 Setup & Local Development
+
+Follow these steps to get the API Gateway running on your local machine for development and testing.
+
+### 1. Prerequisites
+
+Before you begin, ensure you have the following running:
+
+- **Node.js** (v22.19.0)
+- **MongoDB**: The gateway requires a running MongoDB instance for audit logging.
+- **Mock Services**: At least the `aoap-auth-ums-service` is needed to test the authentication flow.
+
+### 2. Installation
+
+Clone the repository and install the necessary dependencies.
+
+```bash
+git clone https://gitlab.com/aoap/aoap-api-gateway.git
+cd aoap-api-gateway
+npm install
+```
+
+### 3. Environment Configuration
+
+The gateway is configured using environment variables. Create a `.env` file in the root of the project by copying the example file.
+
+```bash
+cp .env.example .env
+```
+
+Now, edit the `.env` file with your local configuration.
+
+`.env`:
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/aoap/aoap-api-gateway.git
-git branch -M main
-git push -uf origin main
+NODE_ENV=development
+PORT=9090
+
+# IMPORTANT: This MUST match the private key used by your authentication service to sign the tokens.
+JWT_PUBLIC_KEY_PATH="keys/public.key" # same as in aoap-auth-ums-service
+
+MONGO_URI="mongodb://username:password@localhost:27017/gateway?authSource=admin"
+
+ALLOWED_ORIGINS="*"
+ALLOWED_HEADERS="Content-Type,Authorization"
+
+# Service URLs for Microservices
+AUTH_URL=http://localhost:9191
+BOOKING_URL=http://localhost:9292
+PAYMENT_URL=http://localhost:9393
+MAINTENANCE_URL=http://localhost:9494
+NOTIFICATION_URL=http://localhost:9595
+REPORTING_URL=http://localhost:9696
+CONNECTOR_URL=http://localhost:9797
 ```
 
-## Integrate with your tools
+### 4. Running the Gateway
 
-- [ ] [Set up project integrations](https://gitlab.com/aoap/aoap-api-gateway/-/settings/integrations)
+Start the gateway in development mode, which supports hot-reloading.
 
-## Collaborate with your team
+```bash
+npm run start:dev
+```
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+The API Gateway should now be running, typically on port `3000`.
 
-## Test and Deploy
+---
 
-Use the built-in continuous integration in GitLab.
+## 🧪 Testing the Full Flow with `curl`
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+You can test the entire security and routing pipeline using `curl`. Make sure the API Gateway and the `aoap-auth-ums-service` are running.
 
-***
+**1. Attempt to access a protected route (should fail with 401)**
 
-# Editing this README
+```bash
+curl -i http://localhost:9090/api/auth/login
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# Expected Response: HTTP/1.1 401 Unauthorized
+```
 
-## Suggestions for a good README
+**2. Log in via the public `/login` route to get a token**
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+# This sends a request through the gateway to the auth service
+curl -s -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin"}' \
+  http://localhost:9090/api/auth/login
 
-## Name
-Choose a self-explaining name for your project.
+# Expected Response: HTTP/1.1 200 OK
+```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**3. Access the protected route with the token (should succeed)**
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```bash
+curl -i -H "Authorization: Bearer $TOKEN" http://localhost:9090/api/auth/protected
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+# Expected Response: HTTP/1.1 200 OK
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 🛠️ Contributing: Adding a New Service
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Onboarding a new downstream microservice is a configuration-only change and is the most common contribution.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Step 1: Create the RBAC Configuration File
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Create a new JSON file in the `config/` directory named after the `serviceName` from the step above (e.g., `new-cool-service.json`). This file defines the permissions for every route in that service.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+`config/new-cool-service.json`:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```json
+[
+  {
+    "method": "GET",
+    "route": "/api/new-cool-service/health",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/new-cool-service/items",
+    "permissions": ["new-cool-service.items.read", "new-cool-service.*"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/new-cool-service/items",
+    "permissions": ["new-cool-service.items.write", "new-cool-service.*"]
+  }
+]
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Step 2: Restart the API Gateway
 
-## License
-For open source projects, say how it is licensed.
+Restart the gateway process to load the new configuration files.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+```bash
+# Press Ctrl+C in the terminal and then:
+npm run start:dev
+```
+
+The gateway will now automatically route and protect the endpoints for your new service.
+
+---
+
+## ⚖️ Core Architectural Principles
+
+To ensure the gateway remains fast, secure, and maintainable, adhere to these principles.
+
+> **RULE:** The API Gateway **MUST NOT** contain any business logic. Its sole purpose is to handle cross-cutting concerns like routing, authentication, and logging.
+
+- **Stateless and Minimal**: The gateway should never store session state. Every request should be treated independently, relying on the information within the request itself (like a JWT) to make decisions.
+
+- **Configuration-Driven**: All routing and permission logic is loaded from the `/config` directory at startup. To change routing or permissions, you should only need to modify these JSON files, not the gateway's source code.
+
+- **Middleware-First Architecture**: The gateway's functionality is composed of a strict chain of middleware that executes in a specific order for every request: `Logging` → `Authentication/RBAC` → `Proxying`. This makes the request flow predictable and easy to debug.
