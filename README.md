@@ -179,3 +179,4 @@ To ensure the gateway remains fast, secure, and maintainable, adhere to these pr
 - **Configuration-Driven**: All routing and permission logic is loaded from the `/config` directory at startup. To change routing or permissions, you should only need to modify these JSON files, not the gateway's source code.
 
 - **Middleware-First Architecture**: The gateway's functionality is composed of a strict chain of middleware that executes in a specific order for every request: `Logging` → `Authentication/RBAC` → `Proxying`. This makes the request flow predictable and easy to debug.
+<!-- testing push -->
