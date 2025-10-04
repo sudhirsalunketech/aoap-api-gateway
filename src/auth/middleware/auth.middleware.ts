@@ -3,6 +3,7 @@ import { AppConfigService } from '@/config/appConfig.service';
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { NextFunction, Request, Response } from 'express';
+import { match } from 'path-to-regexp';
 
 // Add a custom property 'user' to the Express Request type
 declare global {
@@ -42,11 +43,22 @@ export class AuthMiddleware implements NestMiddleware {
     );
     const requestPathInService = req.path;
 
-    const rule = serviceRbacRules?.find(
-      (r) =>
-        (r.route === requestPathInService || r.route === '*') &&
-        r.method === req.method,
-    );
+    // simple path matching
+    // const rule = serviceRbacRules?.find(
+    //   (r) =>
+    //     (r.route === requestPathInService || r.route === '*') &&
+    //     r.method === req.method,
+    // );
+
+    // path parameters matching `/:id`
+    const rule = serviceRbacRules?.find((r) => {
+      if (r.route === '*') return r.method === req.method;
+
+      const matcher = match(r.route, { decode: decodeURIComponent });
+      const matched = matcher(requestPathInService);
+
+      return matched !== false && r.method === req.method;
+    });
 
     // --- Check if the route is public ---
     if (rule && rule.permissions.includes('public')) {
