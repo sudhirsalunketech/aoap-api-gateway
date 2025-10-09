@@ -7,6 +7,8 @@ RUN apk add --no-cache libc6-compat
 
 # Copy only necessary files to reduce context
 COPY package*.json ./
+COPY aoap-aoap-data-layer-0.0.1.tgz /usr/src/aoap-data-layer/
+
 RUN npm install
 
 COPY . .
@@ -26,6 +28,8 @@ ENV NODE_ENV=production
 
 # Install only production dependencies
 COPY package*.json ./
+COPY aoap-aoap-data-layer-0.0.1.tgz /usr/src/aoap-data-layer/
+
 RUN npm ci --only=production
 
 # Copy build output and required node_modules from build stage

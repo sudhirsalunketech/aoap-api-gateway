@@ -3,6 +3,16 @@ import { Injectable, NestMiddleware } from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 
+// Add a custom property 'user' to the Express Request type
+declare global {
+  namespace Express {
+    interface Request {
+      user?: any;
+      serviceName?: string;
+    }
+  }
+}
+
 @Injectable()
 export class ProxyMiddleware implements NestMiddleware {
   constructor(private readonly configService: AppConfigService) {}
@@ -16,12 +26,30 @@ export class ProxyMiddleware implements NestMiddleware {
         target: targetRoute.target,
         changeOrigin: true,
         on: {
-          proxyReq: (proxyReq, req, res) => {
+          proxyReq: (proxyReq, req: Request, res: Response) => {
             // We can attach service info to the request for later use in other middleware (e.g., RBAC)
-            (req as any).serviceName = targetRoute.serviceName;
+            req.serviceName = targetRoute.serviceName;
             console.log(
               `[AG] Proxying to '${targetRoute.serviceName}' at: ${targetRoute.target}${proxyReq.path}`,
             );
+
+            proxyReq.removeHeader('X-AOAP-SUB');
+            // proxyReq.removeHeader('X-AOAP-ROLE');
+            // proxyReq.removeHeader('X-AOAP-PERMISSIONS');
+
+            if (req.user) {
+              proxyReq.setHeader('X-AOAP-SUB', req.user.sub);
+
+              // if (req.user.role) {
+              //   proxyReq.setHeader('X-AOAP-ROLE', req.user.role);
+              // }
+              // if (req.user.permissions) {
+              //   proxyReq.setHeader(
+              //     'X-AOAP-PERMISSIONS',
+              //     req.user.permissions.join(','),
+              //   );
+              // }
+            }
 
             const expressReq = req as Request;
 
@@ -34,9 +62,9 @@ export class ProxyMiddleware implements NestMiddleware {
             }
           },
 
-          error: (err, req, res) => {
+          error: (err, req: Request, res: Response) => {
             console.error('[AG] Proxy error:', err);
-            (res as Response).status(502).send('Bad Gateway');
+            res.status(502).send('Bad Gateway');
           },
         },
       });
