@@ -55,7 +55,7 @@ export class HealthController {
     const healthPromises = routes.map(async (route) => {
       const url = `${route.target}/api/${route.serviceName}/health`;
 
-      const request$ = this.httpService.get(url, { timeout: 5000 }).pipe(
+      const request$ = this.httpService.get(url, { timeout: 30000 }).pipe(
         map((response) => ({
           serviceName: route.serviceName,
           ...response.data,
