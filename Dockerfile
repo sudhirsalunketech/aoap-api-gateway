@@ -27,16 +27,17 @@ RUN apk add --no-cache libc6-compat
 ENV NODE_ENV=production
 
 # Install only production dependencies
-COPY package*.json ./
-COPY aoap-aoap-data-layer-0.0.1.tgz /usr/src/aoap-data-layer/
+COPY --chown=node:node package*.json ./
+COPY --chown=node:node aoap-aoap-data-layer-0.0.1.tgz /usr/src/aoap-data-layer/
+COPY --chown=node:node keys/public.key /usr/src/app/keys/
+COPY --chown=node:node config/* /usr/src/app/config/
 
 RUN npm ci --only=production
 
 # Copy build output and required node_modules from build stage
-COPY --from=build /usr/src/app/dist ./dist
-COPY --from=build /usr/src/app/node_modules ./node_modules
+COPY --chown=node:node --from=build /usr/src/app/dist ./dist
+COPY --chown=node:node --from=build /usr/src/app/node_modules ./node_modules
 
-RUN chown -R node /usr/src/app
 USER node
 
 CMD ["node", "dist/main.js"]
