@@ -46,6 +46,7 @@ lerna-debug.log*
 .temp
 .tmp
 *.zip
+*.tgz
 
 # Runtime data
 pids
