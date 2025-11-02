@@ -1,0 +1,52 @@
+[
+  {
+    "method": "GET",
+    "route": "/api/notification/health",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/templates",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/templates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/templates",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/templates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/templates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/types",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/types",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/types/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/types/:id",
+    "permissions": ["public"]
+  }
+]
