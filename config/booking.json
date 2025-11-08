@@ -2,267 +2,216 @@
   {
     "method": "GET",
     "route": "/api/booking/health",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/events",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/events/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/events",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/events/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/events/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/events/types",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/events/types",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/events/types/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/events/types/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/categories",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/categories",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/categories/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/categories/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/sub-categories",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/sub-categories",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/sub-categories/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/sub-categories/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/property-masters",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-masters",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-masters/upload/images",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/property-masters/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/property-masters/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/property-amenities",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-amenities",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-amenities/upload/images",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/property-amenities/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/property-amenities/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-codes",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-codes/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-codes",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-codes/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-codes/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-base-rates",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-base-rates/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-base-rates",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-base-rates/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-base-rates/:id",
-    "permissions": [
-      "public"
-    ]
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-price-matrices",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/product-price-matrices",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-price-matrices/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/product-price-matrices/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/catalog/product-price-matrices/:id",
+    "permissions": ["public"]
   }
 ]

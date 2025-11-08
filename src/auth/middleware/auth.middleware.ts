@@ -1,5 +1,6 @@
 import { hasPermission } from '@/auth/utils/permissions.util';
 import { AppConfigService } from '@/config/appConfig.service';
+import { WinstonLogger } from '@aoap/aoap-data-layer';
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { NextFunction, Request, Response } from 'express';
@@ -17,9 +18,12 @@ declare global {
 
 @Injectable()
 export class AuthMiddleware implements NestMiddleware {
+  private readonly context = AuthMiddleware.name;
+
   constructor(
     private readonly jwtService: JwtService,
     private readonly appConfigService: AppConfigService,
+    private readonly logger: WinstonLogger,
   ) {}
 
   async use(req: Request, res: Response, next: NextFunction) {
@@ -27,11 +31,21 @@ export class AuthMiddleware implements NestMiddleware {
       `[AuthMiddleware] Checking auth for: ${req.method} ${req.path}`,
     );
 
+    this.logger.log(`Checking authentication for request`, this.context, {
+      method: req.method,
+      path: req.path,
+      ip: req.ip,
+    });
+
     // --- Logic to find the matching service and its RBAC rules ---
     const routeConfig = this.appConfigService
       .getRoutes()
       .find((route) => req.path.startsWith(route.path));
     if (!routeConfig) {
+      this.logger.warn(`No route configuration found for path`, this.context, {
+        method: req.method,
+        path: req.path,
+      });
       // If no service route matches, let it fall through to the proxy's 404 handler
       return next();
     }
@@ -63,6 +77,11 @@ export class AuthMiddleware implements NestMiddleware {
     // --- Check if the route is public ---
     if (rule && rule.permissions.includes('public')) {
       console.log(`[AuthMiddleware] Route is public. Allowing access.`);
+      this.logger.log(`Public route accessed`, this.context, {
+        method: req.method,
+        path: requestPathInService,
+        serviceName: routeConfig.serviceName,
+      });
       return next(); // This is a public route, skip JWT check
     }
 
@@ -71,6 +90,11 @@ export class AuthMiddleware implements NestMiddleware {
 
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       console.log('[AuthMiddleware] FAILED: No Bearer token provided.');
+      this.logger.warn(
+        `Authentication failed: Missing Bearer token`,
+        this.context,
+        { method: req.method, path: req.path, ip: req.ip },
+      );
       return res.status(401).json({ message: 'Unauthorized: Missing token' });
     }
 
@@ -84,10 +108,26 @@ export class AuthMiddleware implements NestMiddleware {
         `[AuthMiddleware] SUCCESS: Token validated for user: ${payload.sub}`,
       );
 
+      this.logger.log(`JWT token validated successfully`, this.context, {
+        userId: payload.sub,
+        method: req.method,
+        path: req.path,
+      });
+
       if (!rule) {
         // This means the route is not defined in our RBAC config, so we deny access by default.
         console.log(
           `[RBAC] FAILED: No RBAC rule found for ${req.method} ${requestPathInService}. Access denied.`,
+        );
+        this.logger.warn(
+          `RBAC check failed: No rule found for route`,
+          this.context,
+          {
+            method: req.method,
+            path: requestPathInService,
+            userId: payload.sub,
+            serviceName: routeConfig.serviceName,
+          },
         );
         return res.status(403).json({
           message: 'Forbidden: No permission rule defined for this route.',
@@ -105,6 +145,17 @@ export class AuthMiddleware implements NestMiddleware {
         );
         console.log(` - Required: [${rule.permissions.join(', ')}]`);
         console.log(` - User has: [${req.user.permissions.join(', ')}]`);
+        this.logger.warn(
+          `RBAC authorization failed: Insufficient permissions`,
+          this.context,
+          {
+            userId: req.user.sub,
+            requiredPermissions: rule.permissions,
+            userPermissions: req.user.permissions,
+            method: req.method,
+            path: requestPathInService,
+          },
+        );
         return res
           .status(403)
           .json({ message: 'Forbidden: Insufficient permissions.' });
@@ -114,11 +165,20 @@ export class AuthMiddleware implements NestMiddleware {
         `[RBAC] SUCCESS: User '${req.user.sub}' has required permissions.`,
       );
 
+      this.logger.log(`RBAC authorization successful`, this.context, {
+        userId: req.user.sub,
+        permissions: req.user.permissions,
+        method: req.method,
+        path: requestPathInService,
+        serviceName: routeConfig.serviceName,
+      });
+
       next();
     } catch (error) {
       console.log(
         `[AuthMiddleware] FAILED: Token validation error: ${error.message}`,
       );
+      this.logger.error(`JWT token validation failed`, this.context, error);
       return res.status(401).json({ message: 'Unauthorized: Invalid token' });
     }
   }

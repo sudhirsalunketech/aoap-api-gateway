@@ -4,7 +4,11 @@ import { AppConfigModule } from '@/config/appConfig.module';
 import { HealthModule } from '@/health/health.module';
 import { LoggingMiddleware } from '@/logging/middleware/logging.middleware';
 import { ProxyMiddleware } from '@/proxy/middleware/proxy.middleware';
-import { LoggingModule, MongoDbConnectionModule } from '@aoap/aoap-data-layer';
+import {
+  LoggingModule,
+  MongoDbConnectionModule,
+  WinstonLoggingModule,
+} from '@aoap/aoap-data-layer';
 import {
   MiddlewareConsumer,
   Module,
@@ -18,6 +22,9 @@ import { ConfigModule } from '@nestjs/config';
     ConfigModule.forRoot({ isGlobal: true }),
     MongoDbConnectionModule.forRoot(),
     LoggingModule.register({ collectionName: 'logs' }),
+    WinstonLoggingModule.register({
+      serviceName: 'api-gateway',
+    }),
     AppConfigModule,
     AuthModule,
     HealthModule,
