@@ -141,22 +141,77 @@
   },
   {
     "method": "GET",
-    "route": "/api/master/catalog/product-code-masters",
+    "route": "/api/master/catalog/product-codes",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-codes/:id",
     "permissions": ["public"]
   },
   {
     "method": "POST",
-    "route": "/api/master/catalog/product-code-masters",
+    "route": "/api/master/catalog/product-codes",
     "permissions": ["public"]
   },
   {
     "method": "PUT",
-    "route": "/api/master/catalog/product-code-masters/:id",
+    "route": "/api/master/catalog/product-codes/:id",
     "permissions": ["public"]
   },
   {
     "method": "DELETE",
-    "route": "/api/master/catalog/product-code-masters/:id",
+    "route": "/api/master/catalog/product-codes/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-base-rates",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-base-rates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/product-base-rates",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/product-base-rates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/catalog/product-base-rates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-price-matrices",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/product-price-matrices",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-price-matrices/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/product-price-matrices/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/catalog/product-price-matrices/:id",
     "permissions": ["public"]
   }
 ]

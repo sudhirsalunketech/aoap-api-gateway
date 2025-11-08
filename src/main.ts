@@ -1,10 +1,22 @@
 import { AppModule } from '@/app.module';
+import {
+  AllExceptionsFilter,
+  CorrelationMiddleware,
+  WinstonLogger,
+} from '@aoap/aoap-data-layer';
 import { NestFactory } from '@nestjs/core';
 import compression from 'compression';
 import helmet from 'helmet';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+
+  // 1. Enable Correlation ID (required for tracing)
+  app.use(new CorrelationMiddleware().use.bind(new CorrelationMiddleware()));
+
+  // 2. Global Exception Filter (logs all errors)
+  const logger = app.get(WinstonLogger);
+  app.useGlobalFilters(new AllExceptionsFilter(logger));
 
   // Security middleware
   app.use(helmet());

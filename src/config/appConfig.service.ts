@@ -1,3 +1,4 @@
+import { WinstonLogger } from '@aoap/aoap-data-layer';
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as fs from 'fs';
@@ -18,18 +19,31 @@ export interface RbacRule {
 
 @Injectable()
 export class AppConfigService implements OnModuleInit {
+  private readonly context = AppConfigService.name;
   private routes: RouteConfig[] = [];
   private rbacRules = new Map<string, RbacRule[]>();
 
-  constructor(private readonly configService: ConfigService) {}
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly logger: WinstonLogger,
+  ) {}
 
   onModuleInit() {
+    this.logger.log(`Initializing application configuration`, this.context, {});
     this.loadRoutes();
     this.loadRbacRules();
+    this.logger.log(
+      `Application configuration initialized successfully`,
+      this.context,
+      { routesCount: this.routes.length, servicesCount: this.rbacRules.size },
+    );
   }
 
   private loadRoutes() {
     const routesPath = path.join(process.cwd(), 'config', 'routing.json');
+    this.logger.log(`Loading routing configuration`, this.context, {
+      configPath: routesPath,
+    });
     try {
       const routesFile = fs.readFileSync(routesPath, 'utf8');
       const routesFromFile: RouteConfig[] = JSON.parse(routesFile);
@@ -49,6 +63,11 @@ export class AppConfigService implements OnModuleInit {
           console.error(
             `[ConfigService] ERROR: No target URL found for service '${route.serviceName}'. Please define it in routing.json or set the '${envVarName}' environment variable.`,
           );
+          this.logger.warn(`No target URL found for service`, this.context, {
+            serviceName: route.serviceName,
+            envVarName,
+            routePath: route.path,
+          });
         }
 
         console.log(
@@ -64,8 +83,18 @@ export class AppConfigService implements OnModuleInit {
       console.log(
         '[ConfigService] Routing configuration loaded and processed successfully.',
       );
+      this.logger.log(
+        `Routing configuration loaded successfully`,
+        this.context,
+        { routesCount: this.routes.length },
+      );
     } catch (error) {
       console.error('[ConfigService] Failed to load routing.json:', error);
+      this.logger.error(
+        `Failed to load routing configuration`,
+        this.context,
+        error,
+      );
     }
   }
 
@@ -76,15 +105,24 @@ export class AppConfigService implements OnModuleInit {
       const rbacPath = path.join(configDir, `${route.serviceName}.json`);
       try {
         const rbacFile = fs.readFileSync(rbacPath, 'utf8');
-        this.rbacRules.set(route.serviceName, JSON.parse(rbacFile));
+        const rules = JSON.parse(rbacFile);
+        this.rbacRules.set(route.serviceName, rules);
         console.log(
           `[ConfigService] RBAC rules for '${route.serviceName}' loaded successfully.`,
         );
+        this.logger.log(`RBAC rules loaded for service`, this.context, {
+          serviceName: route.serviceName,
+          rulesCount: rules.length,
+        });
       } catch (error) {
         // It's okay if a service doesn't have an RBAC file, log a warning
         console.warn(
           `[ConfigService] Could not load RBAC file for '${route.serviceName}.json'.`,
         );
+        this.logger.warn(`Could not load RBAC file for service`, this.context, {
+          serviceName: route.serviceName,
+          rbacPath,
+        });
       }
     });
   }

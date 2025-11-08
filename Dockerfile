@@ -38,6 +38,9 @@ RUN npm ci --only=production
 COPY --chown=node:node --from=build /usr/src/app/dist ./dist
 COPY --chown=node:node --from=build /usr/src/app/node_modules ./node_modules
 
+# Create logs directory with proper permissions for node user
+RUN mkdir -p logs && chown -R node:node logs
+
 USER node
 
 CMD ["node", "dist/main.js"]

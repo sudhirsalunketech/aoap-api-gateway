@@ -1,4 +1,5 @@
 import { AppConfigService } from '@/config/appConfig.service';
+import { WinstonLogger } from '@aoap/aoap-data-layer';
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
 import { createProxyMiddleware } from 'http-proxy-middleware';
@@ -15,13 +16,25 @@ declare global {
 
 @Injectable()
 export class ProxyMiddleware implements NestMiddleware {
-  constructor(private readonly configService: AppConfigService) {}
+  private readonly context = ProxyMiddleware.name;
+
+  constructor(
+    private readonly configService: AppConfigService,
+    private readonly logger: WinstonLogger,
+  ) {}
 
   use(req: Request, res: Response, next: NextFunction) {
     const routes = this.configService.getRoutes();
     const targetRoute = routes.find((route) => req.path.startsWith(route.path));
 
     if (targetRoute) {
+      this.logger.log(`Proxying request to downstream service`, this.context, {
+        serviceName: targetRoute.serviceName,
+        target: targetRoute.target,
+        method: req.method,
+        path: req.path,
+        userId: req.user?.sub,
+      });
       const proxy = createProxyMiddleware({
         target: targetRoute.target,
         changeOrigin: true,
@@ -64,6 +77,11 @@ export class ProxyMiddleware implements NestMiddleware {
 
           error: (err, req: Request, res: Response) => {
             console.error('[AG] Proxy error:', err);
+            this.logger.error(
+              `Proxy error occurred`,
+              this.context,
+              err.message,
+            );
             res.status(502).send('Bad Gateway');
           },
         },
@@ -72,6 +90,11 @@ export class ProxyMiddleware implements NestMiddleware {
     }
 
     // If no route matches, return a 404
+    this.logger.warn(`No proxy route found for request`, this.context, {
+      method: req.method,
+      path: req.path,
+      userId: req.user?.sub,
+    });
     res.status(404).send('Cannot ' + req.method + ' ' + req.path);
   }
 }
