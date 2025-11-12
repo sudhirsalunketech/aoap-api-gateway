@@ -156,6 +156,16 @@
   },
   {
     "method": "PUT",
+    "route": "/api/master/catalog/product-codes/:id/publish",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/product-codes/code/:code/publish",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
     "route": "/api/master/catalog/product-codes/:id",
     "permissions": ["public"]
   },
@@ -181,6 +191,11 @@
   },
   {
     "method": "PUT",
+    "route": "/api/master/catalog/product-base-rates/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
     "route": "/api/master/catalog/product-base-rates/:id",
     "permissions": ["public"]
   },
@@ -200,6 +215,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "PUT",
+    "route": "/api/master/catalog/product-price-matrices/:id/activate",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/catalog/product-price-matrices/:id",
     "permissions": ["public"]
@@ -212,6 +232,96 @@
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-price-matrices/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/staff/roles",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/staff/roles",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/staff/roles/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/staff/roles/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/staff/roles/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/staff/roles/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/staff/designations",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/staff/designations",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/staff/designations/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/staff/designations/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/staff/designations/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/staff/designations/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/staff/departments",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/staff/departments",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/staff/departments/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/staff/departments/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/staff/departments/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/staff/departments/:id/activate",
     "permissions": ["public"]
   }
 ]
