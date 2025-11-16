@@ -1,13 +1,16 @@
 # --- Build Stage ---
 FROM node:22.19.0-alpine AS build
 
+# Accept version for the data layer .tgz file
+ARG DATA_LAYER_VERSION
+
 WORKDIR /usr/src/app
 
 RUN apk add --no-cache libc6-compat
 
 # Copy only necessary files to reduce context
 COPY package*.json ./
-COPY aoap-aoap-data-layer-0.0.1.tgz /usr/src/aoap-data-layer/
+COPY aoap-aoap-data-layer-${DATA_LAYER_VERSION}.tgz /usr/src/aoap-data-layer/
 
 RUN npm install
 
@@ -19,6 +22,8 @@ RUN npm run build
 # --- Production Stage ---
 FROM node:22.19.0-alpine AS production
 
+ARG DATA_LAYER_VERSION
+
 WORKDIR /usr/src/app
 
 RUN apk add --no-cache libc6-compat
@@ -28,7 +33,7 @@ ENV NODE_ENV=production
 
 # Install only production dependencies
 COPY --chown=node:node package*.json ./
-COPY --chown=node:node aoap-aoap-data-layer-0.0.1.tgz /usr/src/aoap-data-layer/
+COPY --chown=node:node aoap-aoap-data-layer-${DATA_LAYER_VERSION}.tgz /usr/src/aoap-data-layer/
 COPY --chown=node:node keys/public.key /usr/src/app/keys/
 COPY --chown=node:node config/* /usr/src/app/config/
 
