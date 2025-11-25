@@ -30,6 +30,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "PUT",
+    "route": "/api/events/{id}/publish",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/events/types",
     "permissions": ["public"]
@@ -322,6 +327,116 @@
   {
     "method": "PUT",
     "route": "/api/master/staff/departments/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/sub-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/property-masters/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/property-amenities/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/list",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/basic-info",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/basic-info",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/detail/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/catalog/basic-info/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/catalog/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/catalog/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/publish",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/catalog/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/catalog/restore/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/product-amenities",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/product-amenities",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/product-units",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/policy",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/catalog/policy/:productId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/catalog/policy/activate/:productId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/pricing/product-pricing",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/pricing/bulk-product-pricing",
     "permissions": ["public"]
   }
 ]
