@@ -16,6 +16,14 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/catalog",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/pricing",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/master/catalog",
     "serviceName": "booking"
   },
