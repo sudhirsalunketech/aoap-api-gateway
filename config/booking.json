@@ -438,5 +438,55 @@
     "method": "POST",
     "route": "/api/pricing/bulk-product-pricing",
     "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/bundle-items-masters",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/bundle-items-masters/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/bundle-items-masters",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/bundle-items-masters/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/catalog/bundle-items-masters/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/bundle-items-masters/upload/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/product-bundle-maps",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/product-bundle-maps",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/product-bundle-maps",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/catalog/product-bundle-maps/product/:productId",
+    "permissions": ["public"]
   }
 ]
