@@ -8,6 +8,10 @@
     "serviceName": "auth"
   },
   {
+    "path": "/api/master/staff",
+    "serviceName": "auth"
+  },
+  {
     "path": "/api/master/guests",
     "serviceName": "auth"
   },

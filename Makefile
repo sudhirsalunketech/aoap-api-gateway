@@ -1,4 +1,4 @@
-.PHONY: install clean-install run build format c-build c-push dcu dcd help
+.PHONY: install clean-install dl-install run build format c-build c-push dcu dcd help
 .DEFAULT_GOAL := help
 
 # Dynamic version (default fallback)
@@ -13,7 +13,12 @@ install:
 clean-install:
 	@echo "Cleaning and installing dependencies..."
 	@rm -rf node_modules package-lock.json
-	@npm install
+	@$(MAKE) install
+	@$(MAKE) dl-install DATA_LAYER_VERSION=$(DATA_LAYER_VERSION)
+
+dl-install:
+	@echo "Installing data layer package..."
+	@npm install ../aoap-data-layer/aoap-aoap-data-layer-$(DATA_LAYER_VERSION).tgz
 
 run:
 	@echo "Starting service..."
@@ -29,7 +34,7 @@ format:
 
 c-build:
 	@echo "Docker building service with tag $(IMAGE_TAG)..."
-	@docker build --build-arg DATA_LAYER_VERSION=$(DATA_LAYER_VERSION) -t $(IMAGE_TAG) .
+	@docker buildx build --platform linux/amd64 --build-arg DATA_LAYER_VERSION=$(DATA_LAYER_VERSION) -t $(IMAGE_TAG) .
 
 c-push:
 	@echo "Docker pushing service with tag $(IMAGE_TAG)..."
@@ -46,7 +51,8 @@ dcd:
 help:
 	@echo "Available targets:"
 	@echo "  install           Install dependencies"
-	@echo "  clean-install     Clean and install dependencies"
+	@echo "  clean-install     Clean and install dependencies (DATA_LAYER_VERSION=...)"
+	@echo "  dl-install        Install data layer package (DATA_LAYER_VERSION=...)"
 	@echo "  run               Run service"
 	@echo "  build             Build service"
 	@echo "  format            Format code"
