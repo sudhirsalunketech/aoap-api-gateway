@@ -36,6 +36,10 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/cart",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/payment",
     "serviceName": "payment"
   },

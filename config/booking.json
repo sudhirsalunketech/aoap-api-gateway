@@ -31,7 +31,7 @@
   },
   {
     "method": "PUT",
-    "route": "/api/events/{id}/publish",
+    "route": "/api/events/:id/publish",
     "permissions": ["public"]
   },
   {
@@ -441,6 +441,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/pricing/detailed-bulk-product-pricing",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/master/catalog/bundle-items-masters",
     "permissions": ["public"]
   },
@@ -487,6 +492,51 @@
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-bundle-maps/product/:productId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/add-item",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/guest-info",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/login",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/share",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/payment/charges",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/checkout-session",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/cart/item",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/cart/item",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/cart/:cartId",
     "permissions": ["public"]
   }
 ]
