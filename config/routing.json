@@ -16,10 +16,6 @@
     "serviceName": "auth"
   },
   {
-    "path": "/api/guest",
-    "serviceName": "auth"
-  },
-  {
     "path": "/api/booking",
     "serviceName": "booking"
   },
