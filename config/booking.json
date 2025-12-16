@@ -70,6 +70,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/master/catalog/categories/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "PUT",
     "route": "/api/master/catalog/categories/:id",
     "permissions": ["public"]
@@ -97,6 +102,11 @@
   {
     "method": "DELETE",
     "route": "/api/master/catalog/sub-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/sub-categories/export",
     "permissions": ["public"]
   },
   {
@@ -125,6 +135,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/master/catalog/property-masters/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/catalog/property-amenities",
     "permissions": ["public"]
@@ -147,6 +162,11 @@
   {
     "method": "DELETE",
     "route": "/api/master/catalog/property-amenities/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/property-amenities/export",
     "permissions": ["public"]
   },
   {
@@ -185,6 +205,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/master/catalog/product-codes/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/catalog/product-base-rates",
     "permissions": ["public"]
@@ -215,6 +240,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/master/catalog/product-base-rates/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/catalog/product-price-matrices",
     "permissions": ["public"]
@@ -242,6 +272,11 @@
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-price-matrices/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/product-price-matrices/export",
     "permissions": ["public"]
   },
   {
@@ -472,6 +507,11 @@
   {
     "method": "DELETE",
     "route": "/api/master/catalog/bundle-items-masters/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/bundle-items-masters/export",
     "permissions": ["public"]
   },
   {
