@@ -545,6 +545,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/master/catalog/product-bundle-maps/product/:productId",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/cart/add-item",
     "permissions": ["public"]

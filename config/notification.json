@@ -48,5 +48,70 @@
     "method": "DELETE",
     "route": "/api/notification/types/:id",
     "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/news",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/news/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/news/upload/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/news-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/news-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news-categories/:id/activate",
+    "permissions": ["public"]
   }
 ]
