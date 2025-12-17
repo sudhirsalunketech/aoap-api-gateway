@@ -593,5 +593,40 @@
     "method": "GET",
     "route": "/api/cart/:cartId",
     "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/share-invite",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/cart/share-invite/:cartShareCode/:cartId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/cart/share-invite/:encryptedCartId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/share-invite/:encryptedCartId/verify",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/cart/share-invite",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/cart/share-invite",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/cart/share-invite/restore",
+    "permissions": ["public"]
   }
 ]
