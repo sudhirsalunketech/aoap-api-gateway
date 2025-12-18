@@ -113,5 +113,70 @@
     "method": "PUT",
     "route": "/api/notification/master/news-categories/:id/activate",
     "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/blogs",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blogs",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blogs/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blogs/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/blogs/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blogs/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/blogs/upload/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/blogs-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blogs-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blogs-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blogs-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/blogs-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blogs-categories/:id/activate",
+    "permissions": ["public"]
   }
 ]
