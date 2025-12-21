@@ -15,6 +15,26 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/booking/payment/process",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/booking/add-booking",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/:identifier",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/events",
     "permissions": ["public"]
@@ -455,6 +475,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/catalog/product-amenities/:productCode",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/catalog/product-units",
     "permissions": ["public"]
@@ -547,6 +572,41 @@
   {
     "method": "GET",
     "route": "/api/master/catalog/product-bundle-maps/product/:productId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/static-pages",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/static-pages",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/static-pages/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/static-pages/slug/:slug",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/static-pages/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/static-pages/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/static-pages/:id/activate",
     "permissions": ["public"]
   },
   {
