@@ -134,8 +134,23 @@ export class AuthMiddleware implements NestMiddleware {
         });
       }
 
+      // --- Check if the route only requires authentication (no specific permissions) ---
+      if (rule && rule.permissions.includes('authenticated')) {
+        console.log(
+          `[AuthMiddleware] Route requires authentication only. User is authenticated.`,
+        );
+        this.logger.log(`Authenticated route accessed`, this.context, {
+          method: req.method,
+          path: requestPathInService,
+          userId: req.user.sub,
+          serviceName: routeConfig.serviceName,
+        });
+        return next(); // User is authenticated, proceed
+      }
+
+      // --- Check specific permissions for RBAC ---
       const userHasPermission = hasPermission(
-        req.user.permissions,
+        req.user.permissions || [],
         rule.permissions,
       );
 
@@ -144,7 +159,9 @@ export class AuthMiddleware implements NestMiddleware {
           `[RBAC] FAILED: User '${req.user.sub}' does not have required permissions.`,
         );
         console.log(` - Required: [${rule.permissions.join(', ')}]`);
-        console.log(` - User has: [${req.user.permissions.join(', ')}]`);
+        console.log(
+          ` - User has: [${req.user.permissions?.join(', ') || 'none'}]`,
+        );
         this.logger.warn(
           `RBAC authorization failed: Insufficient permissions`,
           this.context,
