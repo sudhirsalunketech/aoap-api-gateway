@@ -156,27 +156,27 @@
   },
   {
     "method": "GET",
-    "route": "/api/notification/master/blogs-categories",
+    "route": "/api/notification/master/blog-categories",
     "permissions": ["public"]
   },
   {
     "method": "GET",
-    "route": "/api/notification/master/blogs-categories/:id",
+    "route": "/api/notification/master/blog-categories/:id",
     "permissions": ["public"]
   },
   {
     "method": "PUT",
-    "route": "/api/notification/master/blogs-categories/:id",
+    "route": "/api/notification/master/blog-categories/:id",
     "permissions": ["public"]
   },
   {
     "method": "DELETE",
-    "route": "/api/notification/master/blogs-categories/:id",
+    "route": "/api/notification/master/blog-categories/:id",
     "permissions": ["public"]
   },
   {
     "method": "PUT",
-    "route": "/api/notification/master/blogs-categories/:id/activate",
+    "route": "/api/notification/master/blog-categories/:id/activate",
     "permissions": ["public"]
   }
 ]
