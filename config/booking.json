@@ -505,7 +505,7 @@
     "permissions": ["public"]
   },
   {
-    "method": "POST",
+    "method": "GET",
     "route": "/api/pricing/bulk-product-pricing",
     "permissions": ["public"]
   },
