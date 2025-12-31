@@ -44,6 +44,14 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/master/static-pages",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/master/system-config",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/payment",
     "serviceName": "payment"
   },
