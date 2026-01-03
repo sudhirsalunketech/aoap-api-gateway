@@ -723,5 +723,30 @@
     "method": "POST",
     "route": "/api/cart/share-invite/restore",
     "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/booking/testimonial",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/testimonial",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/testimonial/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/booking/testimonial/:id",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/booking/testimonial/:id",
+    "permissions": ["authenticated"]
   }
 ]
