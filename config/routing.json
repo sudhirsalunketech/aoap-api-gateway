@@ -32,6 +32,10 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/coupons",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/pricing",
     "serviceName": "booking"
   },

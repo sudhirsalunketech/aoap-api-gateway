@@ -304,6 +304,141 @@
     "route": "/api/master/catalog/product-price-matrices/export",
     "permissions": ["public"]
   },
+
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons/all",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/coupons/promo-coupons/:id",
+    "permissions": ["public"]
+  },
+
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupon-applicability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupon-applicability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupon-applicability/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupon-applicability/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/coupons/promo-coupon-applicability/:id",
+    "permissions": ["public"]
+  },
+
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupon-rules",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupon-rules",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupon-rules/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupon-rules/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/coupons/promo-coupon-rules/:id",
+    "permissions": ["public"]
+  },
+
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupon-validity",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupon-validity",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupon-validity/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupon-validity/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/coupons/promo-coupon-validity/:id",
+    "permissions": ["public"]
+  },
+
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-redemptions",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-redemptions",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-redemptions/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-redemptions/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/coupons/promo-redemptions/:id",
+    "permissions": ["public"]
+  },
   {
     "method": "POST",
     "route": "/api/master/staff/roles",
