@@ -151,7 +151,7 @@
   },
   {
     "method": "POST",
-    "route": "/api/notification/master/blogs-categories",
+    "route": "/api/notification/master/blog-categories",
     "permissions": ["public"]
   },
   {
