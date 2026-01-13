@@ -4,6 +4,10 @@ definitions:
   caches:
     node: node_modules
 
+  services:
+    docker:
+      memory: 3072
+
   steps:
     - step: &install-with-data-layer
         name: Install Dependencies with Data Layer
