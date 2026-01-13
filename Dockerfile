@@ -10,7 +10,14 @@ RUN apk add --no-cache libc6-compat
 
 # Copy only necessary files to reduce context
 COPY package*.json ./
-COPY aoap-aoap-data-layer-${DATA_LAYER_VERSION}.tgz /usr/src/aoap-data-layer/
+COPY aoap-aoap-data-layer-${DATA_LAYER_VERSION}.tgz ./
+
+# Dynamically update package.json to reference the correct tarball path
+# This ensures the build works regardless of what path developers commit
+RUN apk add --no-cache sed && \
+    sed -i "s|\"@aoap/aoap-data-layer\":[[:space:]]*\"[^\"]*\"|\"@aoap/aoap-data-layer\": \"file:aoap-aoap-data-layer-${DATA_LAYER_VERSION}.tgz\"|" package.json && \
+    echo "Updated package.json:" && \
+    grep "@aoap/aoap-data-layer" package.json
 
 RUN npm install
 
