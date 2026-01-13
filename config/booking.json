@@ -883,5 +883,25 @@
     "method": "DELETE",
     "route": "/api/booking/testimonial/:id",
     "permissions": ["authenticated"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/website/newsletter/subscribe",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/website/newsletter/unsubscribe",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/website/expert-advice",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/website/contact-us",
+    "permissions": ["public"]
   }
 ]

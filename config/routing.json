@@ -60,6 +60,10 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/website",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/payment",
     "serviceName": "payment"
   },
