@@ -46,7 +46,7 @@ COPY --chown=node:node aoap-aoap-data-layer-${DATA_LAYER_VERSION}.tgz ./
 RUN apk add --no-cache sed && \
     sed -i "s|\"@aoap/aoap-data-layer\":[[:space:]]*\"[^\"]*\"|\"@aoap/aoap-data-layer\": \"file:aoap-aoap-data-layer-${DATA_LAYER_VERSION}.tgz\"|" package.json
 
-RUN npm ci --only=production
+RUN npm install --omit=dev
 
 # Copy necessary files for runtime
 COPY --chown=node:node keys/public.key /usr/src/app/keys/
