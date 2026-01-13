@@ -1,0 +1,117 @@
+image: node:22-alpine
+
+definitions:
+  caches:
+    node: node_modules
+
+  steps:
+    - step: &install-with-data-layer
+        name: Install Dependencies with Data Layer
+        caches:
+          - node
+        script:
+          # Install curl and jq for API calls
+          - apk add --no-cache curl jq
+
+          # Download latest data-layer package from Bitbucket Downloads
+          - |
+            echo "========================================="
+            echo "Fetching latest data-layer package..."
+            echo "Repository: ${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}"
+            echo "========================================="
+
+            # Get latest package from Downloads
+            DOWNLOAD_URL=$(curl -s \
+              -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+              "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
+              | jq -r '.values[0].links.self.href')
+
+            if [ -z "$DOWNLOAD_URL" ] || [ "$DOWNLOAD_URL" = "null" ]; then
+              echo "❌ ERROR: No data-layer package found in Downloads!"
+              echo "Please ensure ${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO} pipeline has run successfully."
+              exit 1
+            fi
+
+            PACKAGE_FILE=$(basename "$DOWNLOAD_URL")
+            echo "✅ Found latest: ${PACKAGE_FILE}"
+
+            # Download the package
+            curl -f -L \
+              -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+              -o "${PACKAGE_FILE}" \
+              "${DOWNLOAD_URL}"
+
+            echo "✅ Downloaded ${PACKAGE_FILE}"
+            echo "========================================="
+
+          # Install the downloaded data-layer package
+          - npm install "./${PACKAGE_FILE}"
+
+          # Install all other dependencies
+          - npm install
+
+          # Show installed data-layer version
+          - |
+            echo "========================================="
+            echo "Installed data-layer version:"
+            npm list @aoap/aoap-data-layer || true
+            echo "========================================="
+        artifacts:
+          - node_modules/**
+          - '*.tgz'
+
+    - step: &build
+        name: Build
+        script:
+          - npm run build
+        artifacts:
+          - dist/**
+
+    - step: &build-and-push-docker
+        name: Build and Push Docker Image
+        services:
+          - docker
+        script:
+          # Login to Docker Hub
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+
+          # Build and push with tags
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
+          - export FULL_TAG=$IMAGE_NAME:aoap-api-gateway-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-api-gateway-latest
+          - docker build -t $FULL_TAG -t $LATEST_TAG .
+          - docker push $FULL_TAG
+          - docker push $LATEST_TAG
+          - echo "✓ Pushed $FULL_TAG and $LATEST_TAG"
+
+pipelines:
+  # Default pipeline for all branches
+  default:
+    - step: *install-with-data-layer
+    - step: *build
+
+  # Pull requests - run checks and build only
+  pull-requests:
+    '**':
+      - step: *install-with-data-layer
+      - step: *build
+
+  # Branch-specific pipelines
+  branches:
+    # Main branch - build and push Docker image
+    main:
+      - step: *install-with-data-layer
+      - step: *build
+      - step: *build-and-push-docker
+
+    # Feature branches for api-gateway - build and push
+    'feat/aoap-api-gateway*':
+      - step: *install-with-data-layer
+      - step: *build
+      - step: *build-and-push-docker
+
+    # Other feature branches - checks and build only
+    'feat/*':
+      - step: *install-with-data-layer
+      - step: *build
