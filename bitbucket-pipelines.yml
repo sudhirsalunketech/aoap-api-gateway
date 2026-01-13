@@ -75,12 +75,36 @@ definitions:
           # Login to Docker Hub
           - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
 
+          # Extract DATA_LAYER_VERSION from the downloaded .tgz file
+          - |
+            echo "========================================="
+            echo "Extracting DATA_LAYER_VERSION from .tgz file..."
+
+            # Find the .tgz file
+            TGZ_FILE=$(ls aoap-aoap-data-layer-*.tgz 2>/dev/null | head -n 1)
+
+            if [ -z "$TGZ_FILE" ]; then
+              echo "❌ ERROR: No data-layer .tgz file found!"
+              echo "Available files:"
+              ls -la
+              exit 1
+            fi
+
+            echo "✅ Found: $TGZ_FILE"
+
+            # Extract version from filename: aoap-aoap-data-layer-{VERSION}.tgz
+            # Example: aoap-aoap-data-layer-1.0.0-abc1234.tgz -> 1.0.0-abc1234
+            export DATA_LAYER_VERSION=$(echo "$TGZ_FILE" | sed 's/aoap-aoap-data-layer-//;s/.tgz//')
+
+            echo "✅ Extracted DATA_LAYER_VERSION: $DATA_LAYER_VERSION"
+            echo "========================================="
+
           # Build and push with tags
           - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
           - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
           - export FULL_TAG=$IMAGE_NAME:aoap-api-gateway-$IMAGE_TAG
           - export LATEST_TAG=$IMAGE_NAME:aoap-api-gateway-latest
-          - docker build -t $FULL_TAG -t $LATEST_TAG .
+          - docker build --build-arg DATA_LAYER_VERSION=$DATA_LAYER_VERSION -t $FULL_TAG -t $LATEST_TAG .
           - docker push $FULL_TAG
           - docker push $LATEST_TAG
           - echo "✓ Pushed $FULL_TAG and $LATEST_TAG"
