@@ -22,13 +22,26 @@ definitions:
             echo "========================================="
             echo "Fetching latest data-layer package..."
             echo "Repository: ${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}"
-            echo "========================================="
+            echo "Branch: ${BITBUCKET_BRANCH}"
 
-            # Get latest package from Downloads
-            DOWNLOAD_URL=$(curl -s \
-              -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
-              "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
-              | jq -r '.values[0].links.self.href')
+            # Determine package type based on branch
+            # Stable branches: main OR feat/aoap-api-gateway*
+            if [ "$BITBUCKET_BRANCH" = "main" ] || [[ "$BITBUCKET_BRANCH" == feat/aoap-api-gateway* ]]; then
+              echo "Package Type: STABLE (non-dev)"
+              # Filter for stable packages (exclude -dev- in filename)
+              DOWNLOAD_URL=$(curl -s \
+                -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+                "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
+                | jq -r '.values[] | select(.name | contains("-dev-") | not) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
+            else
+              echo "Package Type: DEV"
+              # Filter for dev packages (must contain -dev- in filename)
+              DOWNLOAD_URL=$(curl -s \
+                -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+                "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
+                | jq -r '.values[] | select(.name | contains("-dev-")) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
+            fi
+            echo "========================================="
 
             if [ -z "$DOWNLOAD_URL" ] || [ "$DOWNLOAD_URL" = "null" ]; then
               echo "❌ ERROR: No data-layer package found in Downloads!"
@@ -118,12 +131,6 @@ pipelines:
   default:
     - step: *install-with-data-layer
     - step: *build
-
-  # Pull requests - run checks and build only
-  pull-requests:
-    '**':
-      - step: *install-with-data-layer
-      - step: *build
 
   # Branch-specific pipelines
   branches:

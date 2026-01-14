@@ -63,7 +63,6 @@ The pipeline runs on:
 - ✅ Push to `main` branch → Build + Docker Push
 - ✅ Push to `feat/aoap-api-gateway*` branches → Build + Docker Push
 - ✅ Other `feat/*` branches → Build only (no Docker push)
-- ✅ Pull requests → Build only (no Docker push)
 - ✅ All other branches → Build only (via default pipeline)
 
 ### Pipeline Steps
@@ -86,27 +85,80 @@ The pipeline runs on:
 
 ## Step 3: Data Layer Dependency
 
-This pipeline automatically downloads the **latest** `aoap-data-layer` package from:
+This pipeline automatically downloads the appropriate `aoap-data-layer` package based on the branch:
 
 - Repository: `aoap/aoap-data-layer`
 - Location: Bitbucket Downloads section
 
-**Prerequisites:**
+### Package Selection
+
+**Main Branch:**
+
+- Downloads latest **stable** package (no `-dev-`)
+- Example: `aoap-aoap-data-layer-0.0.1-abc1234.tgz`
+- Use: Production-ready code
+
+**Feature Branches:**
+
+- Downloads latest **dev** package (with `-dev-`)
+- Example: `aoap-aoap-data-layer-dev-0.0.1-xyz9999.tgz`
+- Use: Development and testing
+
+> [!NOTE]
+> **Automatic Package Selection**
+>
+> The pipeline automatically detects your branch and downloads the appropriate package type. No manual configuration needed!
+
+### Prerequisites
 
 - The `aoap-data-layer` pipeline must have run at least once
 - At least one package file must exist in the Downloads section
+- For feature branches: A dev package must be available
 
-**How it works:**
+### How It Works
 
-- Uses Bitbucket API to get the latest `.tgz` file
-- Downloads it during the install step
-- Installs it before other dependencies
+1. Pipeline detects current branch (`$BITBUCKET_BRANCH`)
+2. Uses Bitbucket API to filter packages by type (stable or dev)
+3. Downloads the latest matching package
+4. Installs it before other dependencies
+
+### Dev Package Workflow
+
+When developing features that require data-layer changes:
+
+```
+1. Create feat/add-queries in data-layer
+   → Publishes: aoap-aoap-data-layer-dev-0.0.1-abc1234.tgz
+
+2. Create feat/use-queries in api-gateway
+   → Downloads: aoap-aoap-data-layer-dev-0.0.1-abc1234.tgz
+   → Build succeeds ✅
+
+3. Merge both PRs (data-layer first, then api-gateway)
+   → Main uses stable packages ✅
+```
 
 ---
 
 ## Troubleshooting
 
 ### Pipeline fails with "No data-layer package found"
+
+**Cause:** No package of the required type in Downloads
+
+**Solution:**
+
+1. Check which package type you need:
+   - Main branch → Needs stable package
+   - Feature branch → Needs dev package
+
+2. Go to: https://bitbucket.org/aoap/aoap-data-layer/downloads/
+
+3. Verify the required package exists:
+   - Stable: `aoap-aoap-data-layer-{version}-{commit}.tgz`
+   - Dev: `aoap-aoap-data-layer-dev-{version}-{commit}.tgz`
+
+4. If missing, run the `aoap-data-layer` pipeline on the appropriate branch
 
 **Cause:** No package in aoap-data-layer Downloads
 
