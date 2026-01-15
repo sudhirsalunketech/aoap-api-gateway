@@ -28,18 +28,18 @@ definitions:
             # Stable branches: main OR feat/aoap-api-gateway*
             if [ "$BITBUCKET_BRANCH" = "main" ] || [[ "$BITBUCKET_BRANCH" == feat/aoap-api-gateway* ]]; then
               echo "Package Type: STABLE (non-dev)"
-              # Filter for stable packages (exclude -dev- in filename)
+              # Filter for stable packages (exclude -dev. in filename)
               DOWNLOAD_URL=$(curl -s \
                 -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
                 "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
-                | jq -r '.values[] | select(.name | contains("-dev-") | not) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
+                | jq -r '.values[] | select(.name | contains("-dev.") | not) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
             else
               echo "Package Type: DEV"
-              # Filter for dev packages (must contain -dev- in filename)
+              # Filter for dev packages (must contain -dev. in filename)
               DOWNLOAD_URL=$(curl -s \
                 -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
                 "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
-                | jq -r '.values[] | select(.name | contains("-dev-")) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
+                | jq -r '.values[] | select(.name | contains("-dev.")) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
             fi
             echo "========================================="
 
