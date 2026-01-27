@@ -903,5 +903,45 @@
     "method": "POST",
     "route": "/api/website/contact-us",
     "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/check-guest",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/create-booking",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/guest",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/cancel-booking",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/website/expert-advice",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/website/contact-us",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/website/newsletter/subscribe",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/concern",
+    "permissions": ["public"]
   }
 ]
