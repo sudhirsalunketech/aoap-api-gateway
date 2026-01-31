@@ -1,0 +1,47 @@
+[
+  {
+    "method": "POST",
+    "route": "/api/sync/ghl/guest",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/sync/ghl/guest/:guestId/status",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/sync/ghl/guest/:guestId/logs",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/sync/ghl/statistics",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/sync/ghl/contacts",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/sync/ghl/contacts/search/email",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/sync/ghl/contacts/:contactId",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/sync/ghl/contacts/:contactId",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/sync/ghl/contacts/:contactId",
+    "permissions": ["authenticated"]
+  }
+]
