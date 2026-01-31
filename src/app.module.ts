@@ -5,8 +5,10 @@ import { HealthModule } from '@/health/health.module';
 import { LoggingMiddleware } from '@/logging/middleware/logging.middleware';
 import { ProxyMiddleware } from '@/proxy/middleware/proxy.middleware';
 import {
+  ApiKeysRepoModule,
   LoggingModule,
   MongoDbConnectionModule,
+  PostgresConnectionModule,
   WinstonLoggingModule,
 } from '@aoap/aoap-data-layer';
 import {
@@ -21,6 +23,8 @@ import { ConfigModule } from '@nestjs/config';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     MongoDbConnectionModule.forRoot(),
+    PostgresConnectionModule.forRoot(),
+    ApiKeysRepoModule,
     LoggingModule.register({ collectionName: 'logs' }),
     WinstonLoggingModule.register({
       serviceName: 'api-gateway',
@@ -40,7 +44,10 @@ export class AppModule implements NestModule {
 
     consumer
       .apply(AuthMiddleware, ProxyMiddleware)
-      .exclude({ path: 'health/*', method: RequestMethod.GET })
+      .exclude(
+        { path: 'health', method: RequestMethod.GET },
+        { path: 'health/*path', method: RequestMethod.GET },
+      )
       .forRoutes({ path: '*', method: RequestMethod.ALL });
   }
 }

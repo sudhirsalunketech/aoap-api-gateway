@@ -1,8 +1,9 @@
 import { hasPermission } from '@/auth/utils/permissions.util';
 import { AppConfigService } from '@/config/appConfig.service';
-import { WinstonLogger } from '@aoap/aoap-data-layer';
+import { ApiKeyRepo, WinstonLogger } from '@aoap/aoap-data-layer';
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import * as bcrypt from 'bcrypt';
 import { NextFunction, Request, Response } from 'express';
 import { match } from 'path-to-regexp';
 
@@ -24,6 +25,7 @@ export class AuthMiddleware implements NestMiddleware {
     private readonly jwtService: JwtService,
     private readonly appConfigService: AppConfigService,
     private readonly logger: WinstonLogger,
+    private readonly apiKeyRepo: ApiKeyRepo,
   ) {}
 
   async use(req: Request, res: Response, next: NextFunction) {
@@ -85,118 +87,160 @@ export class AuthMiddleware implements NestMiddleware {
       return next(); // This is a public route, skip JWT check
     }
 
-    // --- If not public, perform JWT validation ---
-    const authHeader = req.headers.authorization;
+    // --- 2. Determine Authentication Method ---
+    let isAuthenticated = false;
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      console.log('[AuthMiddleware] FAILED: No Bearer token provided.');
-      this.logger.warn(
-        `Authentication failed: Missing Bearer token`,
-        this.context,
-        { method: req.method, path: req.path, ip: req.ip },
-      );
-      return res.status(401).json({ message: 'Unauthorized: Missing token' });
+    // A. API Key Authentication
+    const apiKeyHeader = req.headers['x-api-key'];
+    if (apiKeyHeader && typeof apiKeyHeader === 'string') {
+      const prefix = apiKeyHeader.substring(0, 18);
+      const apiKey = await this.apiKeyRepo.findByPrefix(prefix);
+
+      if (apiKey) {
+        const isMatch = await bcrypt.compare(apiKeyHeader, apiKey.keyHash);
+        if (isMatch) {
+          if (!apiKey.isActive) {
+            return res.status(403).json({ message: 'API Key is inactive' });
+          }
+          if (apiKey.expiresAt && apiKey.expiresAt < new Date()) {
+            return res.status(403).json({ message: 'API Key has expired' });
+          }
+
+          req.user = {
+            sub: apiKey.ownerId,
+            userId: apiKey.ownerId,
+            permissions: apiKey.permissions,
+            roles: [], // API Keys might inherently not have roles, or inherited. Permissions are key.
+            isApiKey: true,
+          };
+
+          this.logger.log('API Key auth successful', this.context, {
+            apiKeyId: apiKey.apiKeyId,
+            ownerId: apiKey.ownerId,
+          });
+          isAuthenticated = true;
+        }
+      }
     }
 
-    const token = authHeader.split(' ')[1];
+    // B. JWT Authentication (if not authenticated by API Key)
+    if (!isAuthenticated) {
+      const authHeader = req.headers.authorization;
 
-    try {
-      const payload = await this.jwtService.verifyAsync(token);
-      // Attach user payload to the request for the next middleware (RBAC)
-      req.user = payload;
-      console.log(
-        `[AuthMiddleware] SUCCESS: Token validated for user: ${payload.sub}`,
-      );
-
-      this.logger.log(`JWT token validated successfully`, this.context, {
-        userId: payload.sub,
-        method: req.method,
-        path: req.path,
-      });
-
-      if (!rule) {
-        // This means the route is not defined in our RBAC config, so we deny access by default.
-        console.log(
-          `[RBAC] FAILED: No RBAC rule found for ${req.method} ${requestPathInService}. Access denied.`,
-        );
+      if (!authHeader || !authHeader.startsWith('Bearer ')) {
+        console.log('[AuthMiddleware] FAILED: No Bearer token provided.');
         this.logger.warn(
-          `RBAC check failed: No rule found for route`,
+          `Authentication failed: Missing Bearer token`,
           this.context,
-          {
-            method: req.method,
-            path: requestPathInService,
-            userId: payload.sub,
-            serviceName: routeConfig.serviceName,
-          },
+          { method: req.method, path: req.path, ip: req.ip },
         );
-        return res.status(403).json({
-          message: 'Forbidden: No permission rule defined for this route.',
-        });
+        return res.status(401).json({ message: 'Unauthorized: Missing token' });
       }
 
-      // --- Check if the route only requires authentication (no specific permissions) ---
-      if (rule && rule.permissions.includes('authenticated')) {
+      const token = authHeader.split(' ')[1];
+
+      try {
+        const payload = await this.jwtService.verifyAsync(token);
+        // Attach user payload to the request for the next middleware (RBAC)
+        req.user = payload;
         console.log(
-          `[AuthMiddleware] Route requires authentication only. User is authenticated.`,
+          `[AuthMiddleware] SUCCESS: Token validated for user: ${payload.sub}`,
         );
-        this.logger.log(`Authenticated route accessed`, this.context, {
+
+        this.logger.log(`JWT token validated successfully`, this.context, {
+          userId: payload.sub,
+          method: req.method,
+          path: req.path,
+        });
+        isAuthenticated = true;
+      } catch (error) {
+        console.log(
+          `[AuthMiddleware] FAILED: Token validation error: ${error.message}`,
+        );
+        this.logger.error(`JWT token validation failed`, this.context, error);
+        return res.status(401).json({ message: 'Unauthorized: Invalid token' });
+      }
+    }
+
+    // --- 3. Authorization (RBAC) ---
+    // At this point, req.user is populated.
+
+    if (!rule) {
+      // route not defined in RBAC config
+      console.log(
+        `[RBAC] FAILED: No RBAC rule found for ${req.method} ${requestPathInService}. Access denied.`,
+      );
+      this.logger.warn(
+        `RBAC check failed: No rule found for route`,
+        this.context,
+        {
           method: req.method,
           path: requestPathInService,
           userId: req.user.sub,
           serviceName: routeConfig.serviceName,
-        });
-        return next(); // User is authenticated, proceed
-      }
-
-      // --- Check specific permissions for RBAC ---
-      const userHasPermission = hasPermission(
-        req.user.permissions || [],
-        rule.permissions,
+        },
       );
+      return res.status(403).json({
+        message: 'Forbidden: No permission rule defined for this route.',
+      });
+    }
 
-      if (!userHasPermission) {
-        console.log(
-          `[RBAC] FAILED: User '${req.user.sub}' does not have required permissions.`,
-        );
-        console.log(` - Required: [${rule.permissions.join(', ')}]`);
-        console.log(
-          ` - User has: [${req.user.permissions?.join(', ') || 'none'}]`,
-        );
-        this.logger.warn(
-          `RBAC authorization failed: Insufficient permissions`,
-          this.context,
-          {
-            userId: req.user.sub,
-            requiredPermissions: rule.permissions,
-            userPermissions: req.user.permissions,
-            method: req.method,
-            path: requestPathInService,
-          },
-        );
-        return res
-          .status(403)
-          .json({ message: 'Forbidden: Insufficient permissions.' });
-      }
-
+    // Check 'authenticated' permission (no specific perm required)
+    if (rule.permissions.includes('authenticated')) {
       console.log(
-        `[RBAC] SUCCESS: User '${req.user.sub}' has required permissions.`,
+        `[AuthMiddleware] Route requires authentication only. User is authenticated.`,
       );
-
-      this.logger.log(`RBAC authorization successful`, this.context, {
-        userId: req.user.sub,
-        permissions: req.user.permissions,
+      this.logger.log(`Authenticated route accessed`, this.context, {
         method: req.method,
         path: requestPathInService,
+        userId: req.user.sub,
         serviceName: routeConfig.serviceName,
       });
-
-      next();
-    } catch (error) {
-      console.log(
-        `[AuthMiddleware] FAILED: Token validation error: ${error.message}`,
-      );
-      this.logger.error(`JWT token validation failed`, this.context, error);
-      return res.status(401).json({ message: 'Unauthorized: Invalid token' });
+      return next();
     }
+
+    // Check specific permissions
+    const userHasPermission = hasPermission(
+      req.user.permissions || [],
+      rule.permissions,
+    );
+
+    if (!userHasPermission) {
+      console.log(
+        `[RBAC] FAILED: User '${req.user.sub}' does not have required permissions.`,
+      );
+      console.log(` - Required: [${rule.permissions.join(', ')}]`);
+      console.log(
+        ` - User has: [${req.user.permissions?.join(', ') || 'none'}]`,
+      );
+      this.logger.warn(
+        `RBAC authorization failed: Insufficient permissions`,
+        this.context,
+        {
+          userId: req.user.sub,
+          requiredPermissions: rule.permissions,
+          userPermissions: req.user.permissions,
+          method: req.method,
+          path: requestPathInService,
+        },
+      );
+      return res
+        .status(403)
+        .json({ message: 'Forbidden: Insufficient permissions.' });
+    }
+
+    console.log(
+      `[RBAC] SUCCESS: User '${req.user.sub}' has required permissions.`,
+    );
+
+    this.logger.log(`RBAC authorization successful`, this.context, {
+      userId: req.user.sub,
+      permissions: req.user.permissions,
+      method: req.method,
+      path: requestPathInService,
+      serviceName: routeConfig.serviceName,
+    });
+
+    next();
   }
 }
