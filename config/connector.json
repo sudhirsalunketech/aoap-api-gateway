@@ -1,5 +1,10 @@
 [
   {
+    "method": "GET",
+    "route": "/api/connector/health",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/sync/ghl/guest",
     "permissions": ["authenticated"]

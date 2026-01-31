@@ -84,6 +84,10 @@
     "serviceName": "reporting"
   },
   {
+    "path": "/api/connector",
+    "serviceName": "connector"
+  },
+  {
     "path": "/api/sync",
     "serviceName": "connector"
   }
