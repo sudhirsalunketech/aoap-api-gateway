@@ -943,5 +943,10 @@
     "method": "GET",
     "route": "/api/concern",
     "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/group-booking",
+    "permissions": ["public"]
   }
 ]
