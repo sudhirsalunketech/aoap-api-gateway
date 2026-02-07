@@ -963,5 +963,30 @@
     "method": "POST",
     "route": "/api/catalog/group-booking",
     "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/booking-requests",
+    "permissions": ["booking.requests.create"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking-requests",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking-requests/:id",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/booking-requests/:id",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/booking-requests/:id",
+    "permissions": ["booking.requests.delete"]
   }
 ]
