@@ -1,11 +1,16 @@
 import { Injectable, Logger } from '@nestjs/common';
-import * as rolesPermissionsConfig from '../../../config/roles-permissions.json';
+import * as fs from 'fs';
+import * as path from 'path';
 
 interface RolePermissions {
   name: string;
   description: string;
   allowed: string[];
   denied: string[];
+}
+
+interface RolesConfig {
+  roles: RolePermissions[];
 }
 
 @Injectable()
@@ -18,10 +23,22 @@ export class PermissionResolverService {
   }
 
   /**
-   * Load roles-permissions.json into memory
+   * Load roles-permissions.json into memory at runtime.
+   * Using fs.readFileSync instead of a static import to avoid pulling
+   * the config/ directory into TypeScript's compilation scope, which
+   * would widen rootDir and change the dist/ output structure.
    */
   private loadConfigurations() {
     this.rolesMap = new Map();
+
+    const configPath = path.join(
+      process.cwd(),
+      'config',
+      'roles-permissions.json',
+    );
+    const raw = fs.readFileSync(configPath, 'utf-8');
+    const rolesPermissionsConfig: RolesConfig = JSON.parse(raw);
+
     for (const role of rolesPermissionsConfig.roles) {
       this.rolesMap.set(role.name, role);
     }
