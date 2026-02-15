@@ -9,6 +9,7 @@ import {
   LoggingModule,
   MongoDbConnectionModule,
   PostgresConnectionModule,
+  StaffUsersModule,
   WinstonLoggingModule,
 } from '@aoap/aoap-data-layer';
 import {
@@ -25,6 +26,7 @@ import { ConfigModule } from '@nestjs/config';
     MongoDbConnectionModule.forRoot(),
     PostgresConnectionModule.forRoot(),
     ApiKeysRepoModule,
+    StaffUsersModule,
     LoggingModule.register({ collectionName: 'logs' }),
     WinstonLoggingModule.register({
       serviceName: 'api-gateway',

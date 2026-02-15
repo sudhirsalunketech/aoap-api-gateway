@@ -1,11 +1,16 @@
 import { hasPermission } from '@/auth/utils/permissions.util';
 import { AppConfigService } from '@/config/appConfig.service';
-import { ApiKeyRepo, WinstonLogger } from '@aoap/aoap-data-layer';
+import {
+  ApiKeyRepo,
+  UsersServiceRepo,
+  WinstonLogger,
+} from '@aoap/aoap-data-layer';
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { NextFunction, Request, Response } from 'express';
 import { match } from 'path-to-regexp';
+import { PermissionResolverService } from '../services/permission-resolver.service';
 
 // Add a custom property 'user' to the Express Request type
 declare global {
@@ -20,13 +25,23 @@ declare global {
 @Injectable()
 export class AuthMiddleware implements NestMiddleware {
   private readonly context = AuthMiddleware.name;
+  private readonly rbacEnabled: boolean;
 
   constructor(
     private readonly jwtService: JwtService,
     private readonly appConfigService: AppConfigService,
     private readonly logger: WinstonLogger,
     private readonly apiKeyRepo: ApiKeyRepo,
-  ) {}
+    private readonly usersRepo: UsersServiceRepo,
+    private readonly permissionResolver: PermissionResolverService,
+  ) {
+    // Read RBAC_ENABLED from environment (default: true)
+    this.rbacEnabled = process.env.RBAC_ENABLED !== 'false';
+    this.logger.log(
+      `RBAC System: ${this.rbacEnabled ? 'ENABLED' : 'DISABLED'}`,
+      this.context,
+    );
+  }
 
   async use(req: Request, res: Response, next: NextFunction) {
     console.log(
@@ -53,20 +68,13 @@ export class AuthMiddleware implements NestMiddleware {
     }
 
     req.serviceName = routeConfig.serviceName;
+    const requestPathInService = req.path;
 
+    // --- Get service RBAC rules from service-level JSON (auth.json, booking.json, etc.) ---
     const serviceRbacRules = this.appConfigService.getRbacRules(
       routeConfig.serviceName,
     );
-    const requestPathInService = req.path;
 
-    // simple path matching
-    // const rule = serviceRbacRules?.find(
-    //   (r) =>
-    //     (r.route === requestPathInService || r.route === '*') &&
-    //     r.method === req.method,
-    // );
-
-    // path parameters matching `/:id`
     const rule = serviceRbacRules?.find((r) => {
       if (r.route === '*') return r.method === req.method;
 
@@ -76,15 +84,51 @@ export class AuthMiddleware implements NestMiddleware {
       return matched !== false && r.method === req.method;
     });
 
-    // --- Check if the route is public ---
-    if (rule && rule.permissions.includes('public')) {
-      console.log(`[AuthMiddleware] Route is public. Allowing access.`);
+    // If no rule found, deny access
+    if (!rule) {
+      console.log(
+        `[RBAC] FAILED: No permission mapping found for ${req.method} ${requestPathInService}. Access denied.`,
+      );
+      this.logger.warn(
+        `RBAC check failed: No permission mapping found`,
+        this.context,
+        {
+          method: req.method,
+          path: requestPathInService,
+          serviceName: routeConfig.serviceName,
+        },
+      );
+      return res.status(403).json({
+        message: 'Forbidden: No permission rule defined for this route.',
+      });
+    }
+
+    // Check if route is public
+    if (rule.permissions.includes('public')) {
+      console.log(`[RBAC] Route is public. Allowing access.`);
       this.logger.log(`Public route accessed`, this.context, {
         method: req.method,
         path: requestPathInService,
         serviceName: routeConfig.serviceName,
       });
-      return next(); // This is a public route, skip JWT check
+      return next();
+    }
+
+    // --- 🔧 RBAC TOGGLE: If disabled, only check authentication (legacy mode) ---
+    if (!this.rbacEnabled) {
+      console.log(
+        `[RBAC] RBAC is DISABLED. Skipping permission checks (legacy mode).`,
+      );
+
+      // Just validate authentication (JWT or API key), no permission checks
+      if (rule.permissions.includes('authenticated')) {
+        // Will check JWT below, continue to authentication section
+      } else {
+        // Route needs permissions but RBAC is off - treat as "authenticated" only
+        console.log(
+          `[RBAC] LEGACY MODE: Treating route as 'authenticated' only.`,
+        );
+      }
     }
 
     // --- 2. Determine Authentication Method ---
@@ -106,17 +150,22 @@ export class AuthMiddleware implements NestMiddleware {
             return res.status(403).json({ message: 'API Key has expired' });
           }
 
+          // Fetch owner's roles from database
+          // API keys inherit permissions from their owner's roles
+          const ownerRoles = await this.getUserRoles(apiKey.ownerId);
+
           req.user = {
             sub: apiKey.ownerId,
             userId: apiKey.ownerId,
-            permissions: apiKey.permissions,
-            roles: [], // API Keys might inherently not have roles, or inherited. Permissions are key.
+            roles: ownerRoles, // Inherit roles from owner
             isApiKey: true,
+            apiKeyId: apiKey.apiKeyId,
           };
 
           this.logger.log('API Key auth successful', this.context, {
             apiKeyId: apiKey.apiKeyId,
             ownerId: apiKey.ownerId,
+            inheritedRoles: ownerRoles,
           });
           isAuthenticated = true;
         }
@@ -163,70 +212,62 @@ export class AuthMiddleware implements NestMiddleware {
     }
 
     // --- 3. Authorization (RBAC) ---
-    // At this point, req.user is populated.
+    // At this point, req.user is populated
 
-    if (!rule) {
-      // route not defined in RBAC config
+    // If RBAC is disabled, skip permission checks
+    if (!this.rbacEnabled) {
       console.log(
-        `[RBAC] FAILED: No RBAC rule found for ${req.method} ${requestPathInService}. Access denied.`,
+        `[RBAC] DISABLED: User '${req.user.sub}' authenticated. Allowing access (legacy mode).`,
       );
-      this.logger.warn(
-        `RBAC check failed: No rule found for route`,
+      this.logger.log(
+        `RBAC disabled - allowing authenticated user`,
         this.context,
         {
+          userId: req.user.sub,
           method: req.method,
           path: requestPathInService,
-          userId: req.user.sub,
-          serviceName: routeConfig.serviceName,
         },
       );
-      return res.status(403).json({
-        message: 'Forbidden: No permission rule defined for this route.',
-      });
-    }
-
-    // Check 'authenticated' permission (no specific perm required)
-    if (rule.permissions.includes('authenticated')) {
-      console.log(
-        `[AuthMiddleware] Route requires authentication only. User is authenticated.`,
-      );
-      this.logger.log(`Authenticated route accessed`, this.context, {
-        method: req.method,
-        path: requestPathInService,
-        userId: req.user.sub,
-        serviceName: routeConfig.serviceName,
-      });
       return next();
     }
 
-    // Check specific permissions
-    const userHasPermission = hasPermission(
-      req.user.permissions || [],
+    // If route only requires authentication (not specific permissions)
+    if (rule.permissions.includes('authenticated')) {
+      console.log(
+        `[RBAC] Route requires authentication only. User authenticated, allowing access.`,
+      );
+      return next();
+    }
+
+    // Check permissions using role-based system
+    const userRoles = req.user.roles || [];
+
+    const hasAccess = this.permissionResolver.hasPermission(
+      userRoles,
       rule.permissions,
     );
 
-    if (!userHasPermission) {
+    if (!hasAccess) {
       console.log(
         `[RBAC] FAILED: User '${req.user.sub}' does not have required permissions.`,
       );
-      console.log(` - Required: [${rule.permissions.join(', ')}]`);
-      console.log(
-        ` - User has: [${req.user.permissions?.join(', ') || 'none'}]`,
-      );
+      console.log(` - Required (any of): [${rule.permissions.join(', ')}]`);
+      console.log(` - User roles: [${userRoles.join(', ')}]`);
       this.logger.warn(
         `RBAC authorization failed: Insufficient permissions`,
         this.context,
         {
           userId: req.user.sub,
+          userRoles: userRoles,
           requiredPermissions: rule.permissions,
-          userPermissions: req.user.permissions,
           method: req.method,
           path: requestPathInService,
         },
       );
-      return res
-        .status(403)
-        .json({ message: 'Forbidden: Insufficient permissions.' });
+      return res.status(403).json({
+        message: 'Forbidden: Insufficient permissions.',
+        required: rule.permissions,
+      });
     }
 
     console.log(
@@ -235,12 +276,32 @@ export class AuthMiddleware implements NestMiddleware {
 
     this.logger.log(`RBAC authorization successful`, this.context, {
       userId: req.user.sub,
-      permissions: req.user.permissions,
+      userRoles: userRoles,
+      requiredPermissions: rule.permissions,
       method: req.method,
       path: requestPathInService,
       serviceName: routeConfig.serviceName,
     });
 
     next();
+  }
+
+  /**
+   * Helper method to get user roles from database
+   */
+  private async getUserRoles(staffId: string): Promise<string[]> {
+    try {
+      const userRoles = await this.usersRepo.findUserRolesWithDetails(staffId);
+
+      const roles = userRoles
+        .filter((ur) => ur.isActive && ur.role?.isActive)
+        .map((ur) => ur.role?.roleName)
+        .filter((name) => name);
+
+      return roles;
+    } catch (error) {
+      this.logger.error('Failed to fetch user roles', this.context, error);
+      return []; // Return empty array on error
+    }
   }
 }

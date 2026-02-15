@@ -46,22 +46,27 @@ export class ProxyMiddleware implements NestMiddleware {
               `[AG] Proxying to '${targetRoute.serviceName}' at: ${targetRoute.target}${proxyReq.path}`,
             );
 
+            // Remove any existing AOAP headers for security
             proxyReq.removeHeader('X-AOAP-SUB');
-            // proxyReq.removeHeader('X-AOAP-ROLE');
-            // proxyReq.removeHeader('X-AOAP-PERMISSIONS');
+            proxyReq.removeHeader('X-AOAP-ROLES');
+            proxyReq.removeHeader('X-AOAP-EMAIL');
+            proxyReq.removeHeader('X-AOAP-TYPE');
 
+            // Add user context to downstream services
             if (req.user) {
               proxyReq.setHeader('X-AOAP-SUB', req.user.sub);
 
-              // if (req.user.role) {
-              //   proxyReq.setHeader('X-AOAP-ROLE', req.user.role);
-              // }
-              // if (req.user.permissions) {
-              //   proxyReq.setHeader(
-              //     'X-AOAP-PERMISSIONS',
-              //     req.user.permissions.join(','),
-              //   );
-              // }
+              if (req.user.roles && req.user.roles.length > 0) {
+                proxyReq.setHeader('X-AOAP-ROLES', req.user.roles.join(','));
+              }
+
+              if (req.user.email) {
+                proxyReq.setHeader('X-AOAP-EMAIL', req.user.email);
+              }
+
+              if (req.user.type) {
+                proxyReq.setHeader('X-AOAP-TYPE', req.user.type); // 'staff' or 'guest'
+              }
             }
 
             const expressReq = req as Request;

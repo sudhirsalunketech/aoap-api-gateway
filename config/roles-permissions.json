@@ -1,0 +1,112 @@
+{
+  "roles": [
+    {
+      "name": "ROLE_SUPER_ADMIN",
+      "description": "Super Administrator - Full system access",
+      "allowed": ["*"],
+      "denied": []
+    },
+    {
+      "name": "ROLE_ADMIN",
+      "description": "Administrator - Most permissions except critical settings",
+      "allowed": ["*"],
+      "denied": ["settings.*.update"]
+    },
+    {
+      "name": "ROLE_MANAGER",
+      "description": "Department Manager - Full department control",
+      "allowed": [
+        "staff.*",
+        "guests.*",
+        "booking.*",
+        "housekeeping.*",
+        "notification.send"
+      ],
+      "denied": [
+        "staff.list.delete",
+        "staff.role.delete",
+        "settings.*",
+        "payment.*",
+        "apikeys.*"
+      ]
+    },
+    {
+      "name": "ROLE_RESERVATION_MANAGER",
+      "description": "Reservation Manager - Full reservation management",
+      "allowed": [
+        "booking.reservations.*",
+        "booking.catalog.*",
+        "booking.pricing.read",
+        "guests.read",
+        "guests.update"
+      ],
+      "denied": ["booking.reservations.delete"]
+    },
+    {
+      "name": "ROLE_RESERVATION_STAFF",
+      "description": "Reservation Staff - Basic reservation operations",
+      "allowed": [
+        "booking.reservations.read",
+        "booking.reservations.create",
+        "booking.reservations.update",
+        "booking.catalog.read",
+        "booking.pricing.read",
+        "guests.read",
+        "guests.add",
+        "guests.update"
+      ],
+      "denied": []
+    },
+    {
+      "name": "ROLE_HOUSEKEEPING_MANAGER",
+      "description": "Housekeeping Manager - Manage cleaning operations",
+      "allowed": ["housekeeping.*", "booking.reservations.read"],
+      "denied": []
+    },
+    {
+      "name": "ROLE_HOUSEKEEPING_STAFF",
+      "description": "Housekeeping Staff - Execute assigned tasks",
+      "allowed": [
+        "housekeeping.tasks.read",
+        "housekeeping.tasks.update",
+        "housekeeping.schedule.read"
+      ],
+      "denied": []
+    },
+    {
+      "name": "ROLE_MAINTENANCE_MANAGER",
+      "description": "Maintenance Manager - Manage maintenance operations",
+      "allowed": ["maintenance.*", "booking.reservations.read"],
+      "denied": []
+    },
+    {
+      "name": "ROLE_MAINTENANCE_STAFF",
+      "description": "Maintenance Staff - Execute assigned tickets",
+      "allowed": [
+        "maintenance.tickets.read",
+        "maintenance.tickets.update",
+        "maintenance.inventory.read"
+      ],
+      "denied": []
+    },
+    {
+      "name": "ROLE_ACCOUNTANT",
+      "description": "Accountant - Financial operations",
+      "allowed": ["payment.*", "booking.reservations.read", "guests.read"],
+      "denied": []
+    },
+    {
+      "name": "ROLE_MARKETING_LEAD",
+      "description": "Marketing Lead - Campaign and content management",
+      "allowed": [
+        "marketing.*",
+        "guests.read",
+        "booking.reservations.read",
+        "analytics.*",
+        "content.*",
+        "campaigns.*"
+      ],
+      "denied": ["guests.delete", "payment.*", "staff.*"]
+    }
+  ]
+}
