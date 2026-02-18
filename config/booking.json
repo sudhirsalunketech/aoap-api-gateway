@@ -531,6 +531,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/catalog/filters-list",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/master/catalog/categories/:id",
     "permissions": ["public"]
   },
@@ -991,6 +996,26 @@
   },
   {
     "method": "POST",
+    "route": "/api/website/career-applications",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/website/career-applications/export",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/website/career-applications/areas-of-expertise",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/website/career-applications/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/website/career-applications",
     "permissions": ["public"]
   }
