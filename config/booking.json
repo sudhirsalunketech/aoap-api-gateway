@@ -988,5 +988,10 @@
     "method": "DELETE",
     "route": "/api/booking-requests/:id",
     "permissions": ["booking.requests.delete"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/website/career-applications",
+    "permissions": ["public"]
   }
 ]
