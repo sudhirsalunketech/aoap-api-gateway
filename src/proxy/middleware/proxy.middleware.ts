@@ -14,6 +14,13 @@ declare global {
   }
 }
 
+/**
+ * Routes that require the raw (un-parsed) request body to be forwarded as-is.
+ * Stripe webhook signature verification depends on the exact byte sequence
+ * of the original body; re-serialising via JSON.stringify() breaks it.
+ */
+const RAW_BODY_ROUTES = ['/api/payment/webhook'];
+
 @Injectable()
 export class ProxyMiddleware implements NestMiddleware {
   private readonly context = ProxyMiddleware.name;
@@ -35,6 +42,10 @@ export class ProxyMiddleware implements NestMiddleware {
         path: req.path,
         userId: req.user?.sub,
       });
+
+      // Check if this route requires raw body forwarding
+      const isRawBodyRoute = RAW_BODY_ROUTES.some((r) => req.path === r);
+
       const proxy = createProxyMiddleware({
         target: targetRoute.target,
         changeOrigin: true,
@@ -71,7 +82,20 @@ export class ProxyMiddleware implements NestMiddleware {
 
             const expressReq = req as Request;
 
-            if (expressReq.body && Object.keys(expressReq.body).length) {
+            // For raw body routes (e.g., Stripe webhooks), forward the original
+            // raw body so that signature verification succeeds downstream.
+            if (isRawBodyRoute) {
+              const rawBody = (expressReq as any).rawBody as
+                | Buffer
+                | undefined;
+              if (rawBody) {
+                proxyReq.setHeader('Content-Length', rawBody.length);
+                proxyReq.write(rawBody);
+              }
+            } else if (
+              expressReq.body &&
+              Object.keys(expressReq.body).length
+            ) {
               const bodyData = JSON.stringify(expressReq.body);
               // We must update the content-length header to reflect the new body
               proxyReq.setHeader('Content-Length', Buffer.byteLength(bodyData));
