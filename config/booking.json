@@ -556,6 +556,16 @@
   },
   {
     "method": "GET",
+    "route": "/api/catalog/cabin-views",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/product-additional-data",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/catalog/filters-list",
     "permissions": ["public"]
   },
