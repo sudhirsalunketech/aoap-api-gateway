@@ -10,6 +10,11 @@
     "permissions": ["authenticated"]
   },
   {
+    "method": "POST",
+    "route": "/api/sync/ghl/send-otp-sms",
+    "permissions": ["authenticated"]
+  },
+  {
     "method": "GET",
     "route": "/api/sync/ghl/guest/:guestId/status",
     "permissions": ["authenticated"]
