@@ -11,6 +11,11 @@
   },
   {
     "method": "POST",
+    "route": "/api/payment/create-booking-checkout",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
     "route": "/api/payment/webhook",
     "permissions": ["public"],
     "rawBody": true
