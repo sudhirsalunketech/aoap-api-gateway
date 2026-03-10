@@ -1038,5 +1038,10 @@
     "method": "GET",
     "route": "/api/website/career-applications",
     "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/booking/units/guests",
+    "permissions": ["public"]
   }
 ]
