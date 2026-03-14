@@ -966,6 +966,21 @@
   },
   {
     "method": "GET",
+    "route": "/api/admin/booking/upcoming-bookings",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/dashboard",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/dashboard/reservations",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/website/expert-advice",
     "permissions": ["public"]
   },
