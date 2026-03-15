@@ -610,6 +610,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/catalog/products/code-name",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/catalog/basic-info",
     "permissions": ["public"]
@@ -617,6 +622,11 @@
   {
     "method": "GET",
     "route": "/api/catalog/detail/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/units",
     "permissions": ["public"]
   },
   {
