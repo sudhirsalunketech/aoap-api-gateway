@@ -35,6 +35,41 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/booking/special-requests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/special-requests/:bookingCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/booking-requests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking-requests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/guest/:guestId/active-upcoming-bookings",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/booking/generate-lock-code",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/booking/generate-lock-code",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/events",
     "permissions": ["public"]
@@ -955,6 +990,16 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/admin/booking/generate-lock-code",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/lock-code",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/admin/booking/payments",
     "permissions": ["public"]
@@ -1056,6 +1101,16 @@
   },
   {
     "method": "POST",
+    "route": "/api/booking/units/guests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/booking/units/guests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking/units/guests",
     "permissions": ["public"]
   }
