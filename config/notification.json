@@ -1,0 +1,182 @@
+[
+  {
+    "method": "GET",
+    "route": "/api/notification/health",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/templates",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/templates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/templates",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/templates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/templates/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/types",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/types",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/types/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/types/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/news",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/news/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/news/upload/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/news-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/news-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/news-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/news-categories/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/blogs",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blogs",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blogs/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blogs/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/blogs/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blogs/:id/activate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/blogs/upload/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/notification/master/blog-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blog-categories",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/notification/master/blog-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blog-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/notification/master/blog-categories/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/notification/master/blog-categories/:id/activate",
+    "permissions": ["public"]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "method": "GET",
+    "route": "/api/payment/health",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/payment/create-checkout-session",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/payment/create-booking-checkout",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/payment/webhook",
+    "permissions": ["public"],
+    "rawBody": true
+  }
+]

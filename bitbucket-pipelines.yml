@@ -1,0 +1,162 @@
+image: node:22-alpine
+
+definitions:
+  caches:
+    node: node_modules
+
+  services:
+    docker:
+      memory: 3072
+
+  steps:
+    - step: &install-with-data-layer
+        name: Install Dependencies with Data Layer
+        caches:
+          - node
+        script:
+          # Install curl and jq for API calls
+          - apk add --no-cache curl jq
+
+          # Download latest data-layer package from Bitbucket Downloads
+          - |
+            echo "========================================="
+            echo "Fetching latest data-layer package..."
+            echo "Repository: ${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}"
+            echo "Branch: ${BITBUCKET_BRANCH}"
+
+            # Determine package type based on branch (dev / stage / main)
+            if [ "$BITBUCKET_BRANCH" = "dev" ]; then
+              echo "Package Type: DEV (-dev.)"
+              DOWNLOAD_URL=$(curl -s \
+                -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+                "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
+                | jq -r '.values[] | select(.name | contains("-dev.")) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
+            elif [ "$BITBUCKET_BRANCH" = "stage" ]; then
+              echo "Package Type: STAGE (-stage.)"
+              DOWNLOAD_URL=$(curl -s \
+                -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+                "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
+                | jq -r '.values[] | select(.name | contains("-stage.")) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
+            else
+              echo "Package Type: STABLE (production)"
+              DOWNLOAD_URL=$(curl -s \
+                -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+                "https://api.bitbucket.org/2.0/repositories/${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO}/downloads" \
+                | jq -r '.values[] | select(.name | contains("-dev.") | not) | select(.name | contains("-stage.") | not) | select(.name | endswith(".tgz")) | .links.self.href' | head -n 1)
+            fi
+            echo "========================================="
+
+            if [ -z "$DOWNLOAD_URL" ] || [ "$DOWNLOAD_URL" = "null" ]; then
+              echo "❌ ERROR: No data-layer package found in Downloads!"
+              echo "Please ensure ${DATA_LAYER_WORKSPACE}/${DATA_LAYER_REPO} pipeline has run successfully."
+              exit 1
+            fi
+
+            PACKAGE_FILE=$(basename "$DOWNLOAD_URL")
+            echo "✅ Found latest: ${PACKAGE_FILE}"
+
+            # Download the package
+            curl -f -L \
+              -u "${BB_AUTH_USER}:${BB_AUTH_TOKEN}" \
+              -o "${PACKAGE_FILE}" \
+              "${DOWNLOAD_URL}"
+
+            echo "✅ Downloaded ${PACKAGE_FILE}"
+            echo "========================================="
+
+          # Install the downloaded data-layer package
+          - npm install "./${PACKAGE_FILE}"
+
+          # Install all other dependencies
+          - npm install
+
+          # Show installed data-layer version
+          - |
+            echo "========================================="
+            echo "Installed data-layer version:"
+            npm list @aoap/aoap-data-layer || true
+            echo "========================================="
+        artifacts:
+          - node_modules/**
+          - '*.tgz'
+
+    - step: &build
+        name: Build
+        script:
+          - npm run build
+        artifacts:
+          - dist/**
+
+    - step: &build-and-push-docker-dev
+        name: Build and Push Docker Image (Dev)
+        services:
+          - docker
+        script:
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+          - |
+            TGZ_FILE=$(ls aoap-aoap-data-layer-*.tgz 2>/dev/null | head -n 1)
+            if [ -z "$TGZ_FILE" ]; then echo "❌ ERROR: No data-layer .tgz file found!"; ls -la; exit 1; fi
+            export DATA_LAYER_VERSION=$(echo "$TGZ_FILE" | sed 's/aoap-aoap-data-layer-//;s/.tgz//')
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
+          - export FULL_TAG=$IMAGE_NAME:aoap-api-gateway-dev-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-api-gateway-dev-latest
+          - docker build --build-arg DATA_LAYER_VERSION=$DATA_LAYER_VERSION -t $FULL_TAG -t $LATEST_TAG .
+          - docker push $FULL_TAG
+          - docker push $LATEST_TAG
+          - echo "✓ Pushed $FULL_TAG and $LATEST_TAG"
+
+    - step: &build-and-push-docker-stage
+        name: Build and Push Docker Image (Stage)
+        services:
+          - docker
+        script:
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+          - |
+            TGZ_FILE=$(ls aoap-aoap-data-layer-*.tgz 2>/dev/null | head -n 1)
+            if [ -z "$TGZ_FILE" ]; then echo "❌ ERROR: No data-layer .tgz file found!"; ls -la; exit 1; fi
+            export DATA_LAYER_VERSION=$(echo "$TGZ_FILE" | sed 's/aoap-aoap-data-layer-//;s/.tgz//')
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
+          - export FULL_TAG=$IMAGE_NAME:aoap-api-gateway-stage-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-api-gateway-stage-latest
+          - docker build --build-arg DATA_LAYER_VERSION=$DATA_LAYER_VERSION -t $FULL_TAG -t $LATEST_TAG .
+          - docker push $FULL_TAG
+          - docker push $LATEST_TAG
+          - echo "✓ Pushed $FULL_TAG and $LATEST_TAG"
+
+    - step: &build-and-push-docker-prod
+        name: Build and Push Docker Image (Prod)
+        services:
+          - docker
+        script:
+          - echo $DOCKER_PASSWORD | docker login -u $DOCKER_USERNAME --password-stdin
+          - |
+            TGZ_FILE=$(ls aoap-aoap-data-layer-*.tgz 2>/dev/null | head -n 1)
+            if [ -z "$TGZ_FILE" ]; then echo "❌ ERROR: No data-layer .tgz file found!"; ls -la; exit 1; fi
+            export DATA_LAYER_VERSION=$(echo "$TGZ_FILE" | sed 's/aoap-aoap-data-layer-//;s/.tgz//')
+          - export IMAGE_TAG=${BITBUCKET_COMMIT:0:7}
+          - export IMAGE_NAME=${DOCKER_IMAGE_NAME:-aoap/aoap}
+          - export FULL_TAG=$IMAGE_NAME:aoap-api-gateway-prod-$IMAGE_TAG
+          - export LATEST_TAG=$IMAGE_NAME:aoap-api-gateway-prod-latest
+          - docker build --build-arg DATA_LAYER_VERSION=$DATA_LAYER_VERSION -t $FULL_TAG -t $LATEST_TAG .
+          - docker push $FULL_TAG
+          - docker push $LATEST_TAG
+          - echo "✓ Pushed $FULL_TAG and $LATEST_TAG"
+
+pipelines:
+  branches:
+    dev:
+      - step: *install-with-data-layer
+      - step: *build
+      - step: *build-and-push-docker-dev
+
+    stage:
+      - step: *install-with-data-layer
+      - step: *build
+      - step: *build-and-push-docker-stage
+
+    main:
+      - step: *install-with-data-layer
+      - step: *build
+      - step: *build-and-push-docker-prod

@@ -4,7 +4,67 @@
     "serviceName": "auth"
   },
   {
+    "path": "/api/staff",
+    "serviceName": "auth"
+  },
+  {
+    "path": "/api/master/staff",
+    "serviceName": "auth"
+  },
+  {
+    "path": "/api/master/guests",
+    "serviceName": "auth"
+  },
+  {
+    "path": "/api/guest",
+    "serviceName": "auth"
+  },
+  {
     "path": "/api/booking",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/events",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/catalog",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/coupons",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/pricing",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/master/catalog",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/cart",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/master/static-pages",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/booking-requests",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/master/system-config",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/website",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/admin",
     "serviceName": "booking"
   },
   {
@@ -25,6 +85,10 @@
   },
   {
     "path": "/api/connector",
+    "serviceName": "connector"
+  },
+  {
+    "path": "/api/sync",
     "serviceName": "connector"
   }
 ]

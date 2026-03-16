@@ -1,12 +1,16 @@
+import { ApiKeysRepoModule, StaffUsersModule } from '@aoap/aoap-data-layer';
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import * as fs from 'fs';
 import * as path from 'path';
+import { PermissionResolverService } from './services/permission-resolver.service';
 
 @Module({
   imports: [
+    ApiKeysRepoModule,
+    StaffUsersModule,
     PassportModule,
     // Register the JwtModule to handle token verification
     JwtModule.registerAsync({
@@ -41,7 +45,7 @@ import * as path from 'path';
     }),
   ],
 
-  providers: [],
-  exports: [JwtModule],
+  providers: [PermissionResolverService],
+  exports: [JwtModule, PermissionResolverService],
 })
 export class AuthModule {}

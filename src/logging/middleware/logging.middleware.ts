@@ -1,4 +1,4 @@
-import { LoggingRepo } from '@aoap/aoap-data-layer';
+import { LoggingRepo, WinstonLogger } from '@aoap/aoap-data-layer';
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { NextFunction, Request, Response } from 'express';
 
@@ -57,7 +57,12 @@ const sanitizeHeaders = (headers: Record<string, any>) => {
 // Fallback
 @Injectable()
 export class LoggingMiddleware implements NestMiddleware {
-  constructor(private readonly loggingRepo: LoggingRepo) {}
+  private readonly context = LoggingMiddleware.name;
+
+  constructor(
+    private readonly loggingRepo: LoggingRepo,
+    private readonly logger: WinstonLogger,
+  ) {}
 
   use(req: Request, res: Response, next: NextFunction) {
     const { ip, method, path: url } = req;
@@ -87,14 +92,30 @@ export class LoggingMiddleware implements NestMiddleware {
             console.log(
               '[LoggingMiddleware] Request logged successfully to database.',
             );
+            this.logger.log(
+              `Request logged to database successfully`,
+              this.context,
+              {
+                method,
+                path: url,
+                statusCode,
+                userId: logData.userId,
+                serviceName: logData.serviceName,
+              },
+            );
           }
         })
-        .catch((err) =>
+        .catch((err) => {
           console.error(
             '[LoggingMiddleware] An unexpected error occurred while trying to log request:',
             err,
-          ),
-        );
+          );
+          this.logger.error(
+            `Failed to log request to database`,
+            this.context,
+            err,
+          );
+        });
     });
 
     next();
