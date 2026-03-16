@@ -6,7 +6,7 @@ This pipeline automatically:
 
 1. Downloads the latest `aoap-data-layer` package from Bitbucket Downloads
 2. Builds the `aoap-api-gateway` service
-3. Publishes Docker images to Docker Hub (on `main` and `feat/aoap-api-gateway*` branches)
+3. Publishes Docker images to Docker Hub (on `dev`, `stage`, and `main` branches)
 
 ---
 
@@ -58,12 +58,14 @@ Before setting up this pipeline, you need an API token with the required permiss
 
 ### Trigger Events
 
-The pipeline runs on:
+The pipeline runs **only** on these three branches:
 
-- ✅ Push to `main` branch → Build + Docker Push
-- ✅ Push to `feat/aoap-api-gateway*` branches → Build + Docker Push
-- ✅ Other `feat/*` branches → Build only (no Docker push)
-- ✅ All other branches → Build only (via default pipeline)
+- ✅ Push to `dev` branch → Build + Docker Push (dev environment)
+- ✅ Push to `stage` branch → Build + Docker Push (stage environment)
+- ✅ Push to `main` branch → Build + Docker Push (production)
+
+> [!NOTE]
+> No pipeline runs on feature branches or other branches — this saves build minutes.
 
 ### Pipeline Steps
 
@@ -75,10 +77,11 @@ The pipeline runs on:
 
 2. **Build** - `npm run build`
 
-3. **Build and Push Docker** (main/feature branches only):
-   - Builds Docker image with tags:
-     - `aoap/aoap:aoap-api-gateway-{commit-hash}`
-     - `aoap/aoap:aoap-api-gateway-latest`
+3. **Build and Push Docker** (dev / stage / main):
+   - Builds Docker image with environment-specific tags:
+     - `dev` → `aoap-api-gateway-dev-{commit-hash}` and `aoap-api-gateway-dev-latest`
+     - `stage` → `aoap-api-gateway-stage-{commit-hash}` and `aoap-api-gateway-stage-latest`
+     - `main` → `aoap-api-gateway-prod-{commit-hash}` and `aoap-api-gateway-prod-latest`
    - Pushes both tags to Docker Hub
 
 ---
@@ -92,17 +95,13 @@ This pipeline automatically downloads the appropriate `aoap-data-layer` package 
 
 ### Package Selection
 
-**Main Branch:**
+The pipeline downloads the appropriate `aoap-data-layer` package based on branch:
 
-- Downloads latest **stable** package (no `-dev-`)
-- Example: `aoap-aoap-data-layer-0.0.1-abc1234.tgz`
-- Use: Production-ready code
-
-**Feature Branches:**
-
-- Downloads latest **dev** package (with `-dev-`)
-- Example: `aoap-aoap-data-layer-dev-0.0.1-xyz9999.tgz`
-- Use: Development and testing
+| Branch  | Package Type                     | Example Filename                               |
+| ------- | -------------------------------- | ---------------------------------------------- |
+| `dev`   | Dev (contains `-dev.`)           | `aoap-aoap-data-layer-0.0.1-dev.abc1234.tgz`   |
+| `stage` | Stage (contains `-stage.`)       | `aoap-aoap-data-layer-0.0.1-stage.xyz9999.tgz` |
+| `main`  | Stable (no `-dev.` or `-stage.`) | `aoap-aoap-data-layer-0.0.1-920e4c2.tgz`       |
 
 > [!NOTE]
 > **Automatic Package Selection**
@@ -111,31 +110,29 @@ This pipeline automatically downloads the appropriate `aoap-data-layer` package 
 
 ### Prerequisites
 
-- The `aoap-data-layer` pipeline must have run at least once
-- At least one package file must exist in the Downloads section
-- For feature branches: A dev package must be available
+- The `aoap-data-layer` pipeline must have run at least once on the corresponding branch
+- At least one package of the required type must exist in the Downloads section
 
 ### How It Works
 
 1. Pipeline detects current branch (`$BITBUCKET_BRANCH`)
-2. Uses Bitbucket API to filter packages by type (stable or dev)
+2. Uses Bitbucket API to filter packages by type (dev, stage, or stable)
 3. Downloads the latest matching package
 4. Installs it before other dependencies
 
-### Dev Package Workflow
+### Three-Branch Promotion Workflow
 
-When developing features that require data-layer changes:
+Always merge data-layer to a branch **before** the corresponding service branch:
 
 ```
-1. Create feat/add-queries in data-layer
-   → Publishes: aoap-aoap-data-layer-dev-0.0.1-abc1234.tgz
+1. Merge to dev (data-layer) → Publishes -dev.{hash}.tgz
+   Merge to dev (api-gateway) → Builds with dev package, pushes aoap-api-gateway-dev-{hash}
 
-2. Create feat/use-queries in api-gateway
-   → Downloads: aoap-aoap-data-layer-dev-0.0.1-abc1234.tgz
-   → Build succeeds ✅
+2. Merge dev → stage (data-layer) → Publishes -stage.{hash}.tgz
+   Merge dev → stage (api-gateway) → Builds with stage package, pushes aoap-api-gateway-stage-{hash}
 
-3. Merge both PRs (data-layer first, then api-gateway)
-   → Main uses stable packages ✅
+3. Merge stage → main (data-layer) → Publishes stable {hash}.tgz
+   Merge stage → main (api-gateway) → Builds with stable package, pushes aoap-api-gateway-prod-{hash}
 ```
 
 ---
@@ -149,16 +146,18 @@ When developing features that require data-layer changes:
 **Solution:**
 
 1. Check which package type you need:
-   - Main branch → Needs stable package
-   - Feature branch → Needs dev package
+   - `dev` branch → Needs dev package (contains `-dev.`)
+   - `stage` branch → Needs stage package (contains `-stage.`)
+   - `main` branch → Needs stable package (excludes `-dev.` and `-stage.`)
 
 2. Go to: https://bitbucket.org/aoap/aoap-data-layer/downloads/
 
 3. Verify the required package exists:
+   - Dev: `aoap-aoap-data-layer-{version}-dev.{commit}.tgz`
+   - Stage: `aoap-aoap-data-layer-{version}-stage.{commit}.tgz`
    - Stable: `aoap-aoap-data-layer-{version}-{commit}.tgz`
-   - Dev: `aoap-aoap-data-layer-dev-{version}-{commit}.tgz`
 
-4. If missing, run the `aoap-data-layer` pipeline on the appropriate branch
+4. If missing, run the `aoap-data-layer` pipeline on the corresponding branch
 
 **Cause:** No package in aoap-data-layer Downloads
 
@@ -204,16 +203,25 @@ When developing features that require data-layer changes:
 
 After successful pipeline run, images are available at:
 
-```
-docker pull aoap/aoap:aoap-api-gateway-latest
-docker pull aoap/aoap:aoap-api-gateway-{commit-hash}
-```
+| Branch  | Tags                                                                       |
+| ------- | -------------------------------------------------------------------------- |
+| `dev`   | `aoap-api-gateway-dev-{commit-hash}` and `aoap-api-gateway-dev-latest`     |
+| `stage` | `aoap-api-gateway-stage-{commit-hash}` and `aoap-api-gateway-stage-latest` |
+| `main`  | `aoap-api-gateway-prod-{commit-hash}` and `aoap-api-gateway-prod-latest`   |
 
 Example:
 
 ```bash
-docker pull aoap/aoap:aoap-api-gateway-920e4c2
-docker pull aoap/aoap:aoap-api-gateway-latest
+# Dev environment
+docker pull aoap/aoap:aoap-api-gateway-dev-920e4c2
+docker pull aoap/aoap:aoap-api-gateway-dev-latest
+
+# Stage environment
+docker pull aoap/aoap:aoap-api-gateway-stage-920e4c2
+
+# Production
+docker pull aoap/aoap:aoap-api-gateway-prod-920e4c2
+docker pull aoap/aoap:aoap-api-gateway-prod-latest
 ```
 
 ---
@@ -222,8 +230,8 @@ docker pull aoap/aoap:aoap-api-gateway-latest
 
 ✅ Reuse API token from data-layer (or create new with `read:repository:bitbucket` scope)  
 ✅ Add `BB_AUTH_USER` (email), `BB_AUTH_TOKEN`, `DATA_LAYER_*` variables, and Docker credentials  
-✅ Ensure `aoap-data-layer` has published at least one package  
-✅ Push to `main` or `feat/aoap-api-gateway*` to trigger Docker publish  
-✅ Pull Docker images from Docker Hub
+✅ Ensure `aoap-data-layer` has published at least one package per branch  
+✅ Push to `dev`, `stage`, or `main` to trigger Docker publish  
+✅ Pull Docker images from Docker Hub (use `-dev-`, `-stage-`, or `-prod-` tags)
 
-The pipeline will automatically download the latest data-layer package and build your service!
+The pipeline will automatically download the correct data-layer package and build your service!
