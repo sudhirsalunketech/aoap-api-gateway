@@ -1021,6 +1021,36 @@
   },
   {
     "method": "POST",
+    "route": "/api/admin/booking/update-booking-status",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/send-booking-details",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/guest-info/:bookingGuestId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/guest-info",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/guest-info/:bookingGuestId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/guest-info/unit/:bookingUnitId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
     "route": "/api/admin/booking/generate-lock-code",
     "permissions": ["public"]
   },
