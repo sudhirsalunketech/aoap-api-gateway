@@ -1060,6 +1060,21 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/admin/booking/units/generate-lock-code",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/units/lock-code",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/invoice/:bookingCode",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/admin/booking/payments",
     "permissions": ["public"]
