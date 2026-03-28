@@ -680,6 +680,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/catalog/units",
+    "permissions": ["public"]
+  },
+  {
     "method": "PATCH",
     "route": "/api/catalog/basic-info/:id",
     "permissions": ["public"]
@@ -687,6 +692,16 @@
   {
     "method": "PATCH",
     "route": "/api/catalog/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/catalog/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/upload/images",
     "permissions": ["public"]
   },
   {
