@@ -251,6 +251,36 @@
   },
   {
     "method": "GET",
+    "route": "/api/master/catalog/products",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/products/units",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/products/units/:unitId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/catalog/products/units/:unitId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/products/units/multiple",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/products/units/export",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/master/catalog/product-codes",
     "permissions": ["public"]
   },
@@ -650,6 +680,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/catalog/units",
+    "permissions": ["public"]
+  },
+  {
     "method": "PATCH",
     "route": "/api/catalog/basic-info/:id",
     "permissions": ["public"]
@@ -657,6 +692,16 @@
   {
     "method": "PATCH",
     "route": "/api/catalog/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/catalog/images",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/catalog/upload/images",
     "permissions": ["public"]
   },
   {
