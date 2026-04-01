@@ -141,6 +141,21 @@
   },
   {
     "method": "GET",
+    "route": "/api/master/catalog/activities",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/catalog/activities",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/catalog/activities/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/master/catalog/categories",
     "permissions": ["public"]
   },
