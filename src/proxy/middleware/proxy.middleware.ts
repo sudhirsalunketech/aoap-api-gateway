@@ -85,17 +85,12 @@ export class ProxyMiddleware implements NestMiddleware {
             // For raw body routes (e.g., Stripe webhooks), forward the original
             // raw body so that signature verification succeeds downstream.
             if (isRawBodyRoute) {
-              const rawBody = (expressReq as any).rawBody as
-                | Buffer
-                | undefined;
+              const rawBody = (expressReq as any).rawBody as Buffer | undefined;
               if (rawBody) {
                 proxyReq.setHeader('Content-Length', rawBody.length);
                 proxyReq.write(rawBody);
               }
-            } else if (
-              expressReq.body &&
-              Object.keys(expressReq.body).length
-            ) {
+            } else if (expressReq.body && Object.keys(expressReq.body).length) {
               const bodyData = JSON.stringify(expressReq.body);
               // We must update the content-length header to reflect the new body
               proxyReq.setHeader('Content-Length', Buffer.byteLength(bodyData));
