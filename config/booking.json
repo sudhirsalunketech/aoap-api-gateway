@@ -15,11 +15,6 @@
     "permissions": ["public"]
   },
   {
-    "method": "GET",
-    "route": "/api/booking/my-active-upcoming-booking-codes",
-    "permissions": ["public"]
-  },
-  {
     "method": "POST",
     "route": "/api/booking/payment/process",
     "permissions": ["public"]
@@ -36,27 +31,22 @@
   },
   {
     "method": "GET",
+    "route": "/api/booking/public-details/:bookingCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking/:identifier",
     "permissions": ["public"]
   },
   {
-    "method": "GET",
-    "route": "/api/booking/booking-special-requests",
-    "permissions": ["public"]
-  },
-  {
     "method": "POST",
-    "route": "/api/booking/booking-special-requests",
+    "route": "/api/booking/special-requests",
     "permissions": ["public"]
   },
   {
     "method": "GET",
-    "route": "/api/booking/booking-special-requests/active-upcoming",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/booking-special-requests/:bookingCode",
+    "route": "/api/booking/special-requests/:bookingCode",
     "permissions": ["public"]
   },
   {
@@ -72,11 +62,6 @@
   {
     "method": "GET",
     "route": "/api/booking/guest/:guestId/active-upcoming-bookings",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/guest/:guestId/active-upcoming-booking-codes",
     "permissions": ["public"]
   },
   {

@@ -90,5 +90,9 @@
   {
     "path": "/api/sync",
     "serviceName": "connector"
+  },
+  {
+    "path": "/api/guest-contacts",
+    "serviceName": "auth"
   }
 ]
