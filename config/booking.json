@@ -31,6 +31,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/booking/public-details/:bookingCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking/:identifier",
     "permissions": ["public"]
   },
