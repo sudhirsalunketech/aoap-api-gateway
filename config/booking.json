@@ -130,6 +130,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/master/catalog/activities/:id",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/master/catalog/activities",
     "permissions": ["public"]
