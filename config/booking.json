@@ -1015,6 +1015,21 @@
     "permissions": ["authenticated"]
   },
   {
+    "method": "GET",
+    "route": "/api/admin/bookings/testimonials",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/bookings/testimonials/:testimonialId/publish",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/bookings/testimonials/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/website/newsletter/subscribe",
     "permissions": ["public"]
