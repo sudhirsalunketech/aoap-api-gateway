@@ -36,6 +36,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/booking/confirmation-details/:bookingIdOrCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking/:identifier",
     "permissions": ["public"]
   },
@@ -127,6 +132,11 @@
   {
     "method": "GET",
     "route": "/api/master/catalog/activities",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/catalog/activities/:id",
     "permissions": ["public"]
   },
   {
@@ -1008,6 +1018,21 @@
     "method": "DELETE",
     "route": "/api/booking/testimonial/:id",
     "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/bookings/testimonials",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/bookings/testimonials/:testimonialId/publish",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/bookings/testimonials/export",
+    "permissions": ["public"]
   },
   {
     "method": "POST",
