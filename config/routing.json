@@ -40,6 +40,10 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/master/activities",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/master/catalog",
     "serviceName": "booking"
   },
