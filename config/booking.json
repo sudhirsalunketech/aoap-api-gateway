@@ -41,6 +41,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/booking/invoice/:bookingIdOrCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking/:identifier",
     "permissions": ["public"]
   },
@@ -131,22 +136,22 @@
   },
   {
     "method": "GET",
-    "route": "/api/master/catalog/activities",
+    "route": "/api/master/activities",
     "permissions": ["public"]
   },
   {
     "method": "GET",
-    "route": "/api/master/catalog/activities/:id",
+    "route": "/api/master/activities/:id",
     "permissions": ["public"]
   },
   {
     "method": "POST",
-    "route": "/api/master/catalog/activities",
+    "route": "/api/master/activities",
     "permissions": ["public"]
   },
   {
     "method": "PUT",
-    "route": "/api/master/catalog/activities/:id",
+    "route": "/api/master/activities/:id",
     "permissions": ["public"]
   },
   {
@@ -1142,6 +1147,11 @@
   {
     "method": "GET",
     "route": "/api/admin/booking/invoice/:bookingCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/invoice-by-booking-id/:bookingId",
     "permissions": ["public"]
   },
   {
