@@ -155,6 +155,31 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/master/activities/time-slot-data",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities-assignments/trip-planner",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities-assignments/slots-details",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities-assignments",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities-assignments/:assignmentId",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/catalog/categories",
     "permissions": ["public"]
@@ -1167,6 +1192,16 @@
   {
     "method": "GET",
     "route": "/api/admin/booking/upcoming-bookings",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/list",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/:bookingId/booking-guests",
     "permissions": ["public"]
   },
   {
