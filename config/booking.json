@@ -181,6 +181,26 @@
   },
   {
     "method": "GET",
+    "route": "/api/master/activity-staff-mapping",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activity-staff-mapping",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activity-staff-mapping/:id",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/activity-staff-mapping/:id",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
     "route": "/api/master/catalog/categories",
     "permissions": ["public"]
   },
