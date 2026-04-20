@@ -1242,7 +1242,7 @@
   {
     "method": "POST",
     "route": "/api/booking-requests",
-    "permissions": ["booking.requests.create"]
+    "permissions": ["public"]
   },
   {
     "method": "GET",
