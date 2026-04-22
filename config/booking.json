@@ -160,6 +160,21 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/master/activities/basic-info",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/basic-info/:activityId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/additional-info/:activityId",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/activities-assignments/trip-planner",
     "permissions": ["public"]
