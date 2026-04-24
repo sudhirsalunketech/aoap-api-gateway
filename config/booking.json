@@ -155,6 +155,16 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/master/activities/:bookingId/booking-guests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities/:activityId/units-availability",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/master/activities/time-slot-data",
     "permissions": ["public"]
@@ -213,6 +223,16 @@
     "method": "DELETE",
     "route": "/api/master/activity-staff-mapping/:id",
     "permissions": ["authenticated"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/slots",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/slots/:slotId",
+    "permissions": ["public"]
   },
   {
     "method": "GET",
