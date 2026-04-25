@@ -205,6 +205,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "DELETE",
+    "route": "/api/master/activities-assignments/:assignmentId",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/activity-staff-mapping",
     "permissions": ["authenticated"]
