@@ -215,6 +215,11 @@
     "permissions": ["authenticated"]
   },
   {
+    "method": "GET",
+    "route": "/api/master/activity-staff-mapping/activity-ids",
+    "permissions": ["authenticated"]
+  },
+  {
     "method": "POST",
     "route": "/api/master/activity-staff-mapping",
     "permissions": ["authenticated"]
