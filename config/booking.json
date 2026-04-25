@@ -185,6 +185,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/master/activities/slot-availability-summary",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/activities-assignments/trip-planner",
     "permissions": ["public"]
