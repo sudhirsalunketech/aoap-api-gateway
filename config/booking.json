@@ -205,6 +205,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "DELETE",
+    "route": "/api/master/activities-assignments/:assignmentId",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/activity-staff-mapping",
     "permissions": ["authenticated"]
@@ -225,12 +230,22 @@
     "permissions": ["authenticated"]
   },
   {
+    "method": "GET",
+    "route": "/api/master/activities/slots/:slotId",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/master/activities/slots",
     "permissions": ["public"]
   },
   {
     "method": "PUT",
+    "route": "/api/master/activities/slots/:slotId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
     "route": "/api/master/activities/slots/:slotId",
     "permissions": ["public"]
   },
