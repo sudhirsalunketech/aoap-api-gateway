@@ -65,7 +65,9 @@ export class ProxyMiddleware implements NestMiddleware {
 
             // Add user context to downstream services
             if (req.user) {
-              proxyReq.setHeader('X-AOAP-SUB', req.user.sub);
+              if (req.user.sub != null && req.user.sub !== '') {
+                proxyReq.setHeader('X-AOAP-SUB', String(req.user.sub));
+              }
 
               if (req.user.roles && req.user.roles.length > 0) {
                 proxyReq.setHeader('X-AOAP-ROLES', req.user.roles.join(','));
