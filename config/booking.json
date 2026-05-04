@@ -830,6 +830,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/catalog/units/upload/images",
+    "permissions": ["public"]
+  },
+  {
     "method": "DELETE",
     "route": "/api/catalog/images",
     "permissions": ["public"]
