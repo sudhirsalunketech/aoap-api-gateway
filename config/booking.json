@@ -1311,6 +1311,21 @@
   },
   {
     "method": "GET",
+    "route": "/api/admin/front-desk/arrivals",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/front-desk/departures",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/front-desk/who-is-in-the-park",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/website/expert-advice",
     "permissions": ["public"]
   },
