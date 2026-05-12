@@ -1330,6 +1330,21 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/admin/front-desk/arrivals/export",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/front-desk/departures/export",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/front-desk/who-is-in-the-park/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/website/expert-advice",
     "permissions": ["public"]
