@@ -1325,6 +1325,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "PUT",
+    "route": "/api/admin/front-desk/update-status",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/website/expert-advice",
     "permissions": ["public"]
