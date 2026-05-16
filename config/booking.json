@@ -1206,6 +1206,11 @@
   },
   {
     "method": "POST",
+    "route": "/api/admin/booking/admin-hold",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
     "route": "/api/admin/booking/guest",
     "permissions": ["public"]
   },
