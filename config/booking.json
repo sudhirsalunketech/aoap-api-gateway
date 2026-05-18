@@ -15,11 +15,6 @@
     "permissions": ["public"]
   },
   {
-    "method": "GET",
-    "route": "/api/booking/my-active-upcoming-booking-codes",
-    "permissions": ["public"]
-  },
-  {
     "method": "POST",
     "route": "/api/booking/payment/process",
     "permissions": ["public"]
@@ -36,27 +31,32 @@
   },
   {
     "method": "GET",
+    "route": "/api/booking/public-details/:bookingCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/confirmation-details/:bookingIdOrCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/invoice/:bookingIdOrCode",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking/:identifier",
     "permissions": ["public"]
   },
   {
-    "method": "GET",
-    "route": "/api/booking/booking-special-requests",
-    "permissions": ["public"]
-  },
-  {
     "method": "POST",
-    "route": "/api/booking/booking-special-requests",
+    "route": "/api/booking/special-requests",
     "permissions": ["public"]
   },
   {
     "method": "GET",
-    "route": "/api/booking/booking-special-requests/active-upcoming",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/booking-special-requests/:bookingCode",
+    "route": "/api/booking/special-requests/:bookingCode",
     "permissions": ["public"]
   },
   {
@@ -72,11 +72,6 @@
   {
     "method": "GET",
     "route": "/api/booking/guest/:guestId/active-upcoming-bookings",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/guest/:guestId/active-upcoming-booking-codes",
     "permissions": ["public"]
   },
   {
@@ -137,6 +132,136 @@
   {
     "method": "DELETE",
     "route": "/api/events/types/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities/assignable",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/:id",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities/:bookingId/booking-guests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities/:activityId/units-availability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/time-slot-data",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/basic-info",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/basic-info/:activityId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/additional-info/:activityId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/slot-availability-summary",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities-assignments/trip-planner",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities-assignments/slots-details",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities-assignments",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities-assignments/:assignmentId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/activities-assignments/:assignmentId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activity-staff-mapping",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activity-staff-mapping/activity-ids",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activity-staff-mapping",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activity-staff-mapping/:id",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/activity-staff-mapping/:id",
+    "permissions": ["authenticated"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities/slots/:slotId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/slots",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/slots/:slotId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/activities/slots/:slotId",
     "permissions": ["public"]
   },
   {
@@ -705,6 +830,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/catalog/units/upload/images",
+    "permissions": ["public"]
+  },
+  {
     "method": "DELETE",
     "route": "/api/catalog/images",
     "permissions": ["public"]
@@ -956,6 +1086,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/cart/share-invite",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/cart/share-invite/:cartShareCode/:cartId",
     "permissions": ["public"]
   },
@@ -1010,6 +1145,21 @@
     "permissions": ["authenticated"]
   },
   {
+    "method": "GET",
+    "route": "/api/admin/bookings/testimonials",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/bookings/testimonials/:testimonialId/publish",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/bookings/testimonials/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/website/newsletter/subscribe",
     "permissions": ["public"]
@@ -1052,6 +1202,11 @@
   {
     "method": "POST",
     "route": "/api/admin/booking/create-booking",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/admin-hold",
     "permissions": ["public"]
   },
   {
@@ -1121,6 +1276,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/admin/booking/invoice-by-booking-id/:bookingId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/admin/booking/payments",
     "permissions": ["public"]
   },
@@ -1136,12 +1296,57 @@
   },
   {
     "method": "GET",
+    "route": "/api/admin/booking/list",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/:bookingId/booking-guests",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/admin/dashboard",
     "permissions": ["public"]
   },
   {
     "method": "GET",
     "route": "/api/admin/dashboard/reservations",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/front-desk/arrivals",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/front-desk/departures",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/front-desk/who-is-in-the-park",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/front-desk/update-status",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/front-desk/arrivals/export",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/front-desk/departures/export",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/front-desk/who-is-in-the-park/export",
     "permissions": ["public"]
   },
   {
@@ -1172,7 +1377,7 @@
   {
     "method": "POST",
     "route": "/api/booking-requests",
-    "permissions": ["booking.requests.create"]
+    "permissions": ["public"]
   },
   {
     "method": "GET",

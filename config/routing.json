@@ -40,6 +40,14 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/master/activities",
+    "serviceName": "booking"
+  },
+  {
+    "path": "/api/master/activity-staff-mapping",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/master/catalog",
     "serviceName": "booking"
   },
@@ -90,5 +98,9 @@
   {
     "path": "/api/sync",
     "serviceName": "connector"
+  },
+  {
+    "path": "/api/guest-contacts",
+    "serviceName": "auth"
   }
 ]
