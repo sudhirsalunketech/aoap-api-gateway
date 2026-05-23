@@ -2,1441 +2,2010 @@
   {
     "method": "GET",
     "route": "/api/booking/health",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/calendar/bookings",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/my-bookings",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/my-active-upcoming-booking-codes",
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/booking/payment/process",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/booking/add-booking",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/public-details/:bookingCode",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/confirmation-details/:bookingIdOrCode",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/invoice/:bookingIdOrCode",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/:identifier",
-    "permissions": ["public"]
-  },
-  {
-    "method": "POST",
-    "route": "/api/booking/special-requests",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/special-requests/:bookingCode",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/booking-requests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking-requests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/guest/:guestId/active-upcoming-bookings",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/guest/:guestId/active-upcoming-booking-codes",
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/booking/generate-lock-code",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/booking/generate-lock-code",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/events",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/events/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/events",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/events/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/events/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/events/:id/publish",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/events/types",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/events/types",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/events/types/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/events/types/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities/assignable",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/activities",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/activities/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities/:bookingId/booking-guests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities/:activityId/units-availability",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/activities/time-slot-data",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/activities/basic-info",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/activities/basic-info/:activityId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/activities/additional-info/:activityId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/activities/slot-availability-summary",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities-assignments/trip-planner",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities-assignments/slots-details",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/activities-assignments",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/activities-assignments/:assignmentId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/activities-assignments/:assignmentId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activity-staff-mapping",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activity-staff-mapping/activity-ids",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/activity-staff-mapping",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/activity-staff-mapping/:id",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/activity-staff-mapping/:id",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/activities/slots/:slotId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/activities/slots",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/activities/slots/:slotId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/activities/slots/:slotId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/categories",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/categories",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/categories/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/categories/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/categories/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/sub-categories",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/sub-categories",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/sub-categories/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/sub-categories/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/sub-categories/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/property-masters",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-masters",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-masters/upload/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/property-masters/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/property-masters/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-masters/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/property-amenities",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-amenities",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-amenities/upload/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/property-amenities/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/property-amenities/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/property-amenities/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/products",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/products/units",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/products/units/:unitId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/products/units/:unitId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/products/units/multiple",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/products/units/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-codes",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-codes/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-codes",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-codes/:id/publish",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-codes/code/:code/publish",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-codes/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-codes/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-codes/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-base-rates",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-base-rates/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-base-rates",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-base-rates/:id/activate",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-base-rates/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-base-rates/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-base-rates/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-price-matrices",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-price-matrices",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-price-matrices/:id/activate",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-price-matrices/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-price-matrices/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-price-matrices/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-price-matrices/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupons",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupons",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupons/all",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupons/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/coupons/promo-coupons/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/coupons/promo-coupons/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupon-applicability",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupon-applicability",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupon-applicability/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/coupons/promo-coupon-applicability/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/coupons/promo-coupon-applicability/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupon-rules",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupon-rules",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupon-rules/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/coupons/promo-coupon-rules/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/coupons/promo-coupon-rules/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupon-validity",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupon-validity",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-coupon-validity/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/coupons/promo-coupon-validity/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/coupons/promo-coupon-validity/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-redemptions",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-redemptions",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/coupons/promo-redemptions/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/coupons/promo-redemptions/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/coupons/promo-redemptions/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/staff/roles",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/staff/roles",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/staff/roles/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/staff/roles/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/staff/roles/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/staff/roles/:id/activate",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/staff/designations",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/staff/designations",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/staff/designations/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/staff/designations/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/staff/designations/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/staff/designations/:id/activate",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/staff/departments",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/staff/departments",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/staff/departments/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/staff/departments/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/staff/departments/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/staff/departments/:id/activate",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/categories/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/sub-categories/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/property-masters/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/property-amenities/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/list",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/cabin-views",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/product-additional-data",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/filters-list",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/basic-info",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/products/code-name",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/basic-info",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/detail/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/units",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/units",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/catalog/basic-info/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/catalog/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/catalog/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/upload/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/units/upload/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/catalog/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/publish",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/catalog/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/catalog/restore/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/product-amenities",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/product-amenities",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/catalog/product-amenities/:productCode",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/product-units",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/policy",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/catalog/policy/:productId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/catalog/policy/activate/:productId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/pricing/product-pricing",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/pricing/bulk-product-pricing",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/pricing/detailed-bulk-product-pricing",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/bundle-items-masters",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/bundle-items-masters/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/bundle-items-masters",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/bundle-items-masters/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/bundle-items-masters/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/bundle-items-masters/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/bundle-items-masters/upload/images",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-bundle-maps",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/catalog/product-bundle-maps",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/catalog/product-bundle-maps",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/catalog/product-bundle-maps/product/:productId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/catalog/product-bundle-maps/product/:productId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/static-pages",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/static-pages",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/static-pages/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/static-pages/slug/:slug",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/static-pages/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/static-pages/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/static-pages/:id/activate",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/master/system-config",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/system-config",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/system-config/key/:key",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/master/system-config/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/system-config/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/master/system-config/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/master/system-config/:id/activate",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/add-item",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/guest-info",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/login",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/share",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/payment/charges",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/checkout-session",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/cart/item",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/cart/item",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/cart/:cartId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/share-invite",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/cart/share-invite",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/cart/share-invite/:cartShareCode/:cartId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/cart/share-invite/:encryptedCartId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/share-invite/:encryptedCartId/verify",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/cart/share-invite",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/cart/share-invite",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/cart/share-invite/restore",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/booking/testimonial",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/testimonial",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/testimonial/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PATCH",
     "route": "/api/booking/testimonial/:id",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/booking/testimonial/:id",
-    "permissions": ["authenticated"]
+    "permissions": [
+      "authenticated"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/bookings/testimonials",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/bookings/testimonials/:testimonialId/publish",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/bookings/testimonials/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/newsletter/subscribe",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/newsletter/unsubscribe",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/newsletter/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/expert-advice",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/expert-advice/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/contact-us",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/contact-us/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/check-guest",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/create-booking",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/admin-hold",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/guest",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/cancel-booking",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/update-booking-status",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/send-booking-details",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/guest-info/:bookingGuestId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/guest-info",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/admin/booking/guest-info/:bookingGuestId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/guest-info/unit/:bookingUnitId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/generate-lock-code",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/admin/booking/lock-code",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/units/generate-lock-code",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/admin/booking/units/lock-code",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/invoice/:bookingCode",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/invoice-by-booking-id/:bookingId",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/payments",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/booking/payments/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/upcoming-bookings",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/list",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/booking/:bookingId/booking-guests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/dashboard",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/dashboard/reservations",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/front-desk/arrivals",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/front-desk/departures",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/admin/front-desk/who-is-in-the-park",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/admin/front-desk/update-status",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/front-desk/arrivals/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/front-desk/departures/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/admin/front-desk/who-is-in-the-park/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/website/expert-advice",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/website/contact-us",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/website/newsletter/subscribe",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/concern",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/catalog/group-booking",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/booking-requests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking-requests",
-    "permissions": ["booking.requests.read"]
+    "permissions": [
+      "booking.requests.read"
+    ]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking-requests/by-booking-code/:bookingCode",
+    "permissions": [
+      "booking.requests.read"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking-requests/:id",
-    "permissions": ["booking.requests.read"]
+    "permissions": [
+      "booking.requests.read"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/booking-requests/:id",
-    "permissions": ["booking.requests.update"]
+    "permissions": [
+      "booking.requests.update"
+    ]
   },
   {
     "method": "DELETE",
     "route": "/api/booking-requests/:id",
-    "permissions": ["booking.requests.delete"]
+    "permissions": [
+      "booking.requests.delete"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/career-applications",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/website/career-applications/export",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/website/career-applications/areas-of-expertise",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/website/career-applications/:id",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/website/career-applications",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "POST",
     "route": "/api/booking/units/guests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "PUT",
     "route": "/api/booking/units/guests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   },
   {
     "method": "GET",
     "route": "/api/booking/units/guests",
-    "permissions": ["public"]
+    "permissions": [
+      "public"
+    ]
   }
 ]
