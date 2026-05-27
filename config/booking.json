@@ -1190,6 +1190,13 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/admin/booking/guest/:guestId/bookings",
+    "permissions": [
+      "public"
+    ]
+  },
+  {
     "method": "POST",
     "route": "/api/admin/booking/create-booking",
     "permissions": ["public"]
