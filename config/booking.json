@@ -1217,6 +1217,16 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/admin/booking/history/:bookingId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/history/code/:bookingId",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/admin/booking/guest",
     "permissions": ["public"]
