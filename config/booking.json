@@ -1322,6 +1322,66 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/admin/booking/special-requests",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/special-requests",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/special-requests/by-booking-code/:bookingCode",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/special-requests/:id",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/special-requests/:id",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/admin/booking/special-requests/:id",
+    "permissions": ["booking.requests.delete"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/requests",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/requests",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/requests/by-booking-code/:bookingCode",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/requests/:id",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/requests/:id",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/admin/booking/requests/:id",
+    "permissions": ["booking.requests.delete"]
+  },
+  {
     "method": "GET",
     "route": "/api/admin/dashboard",
     "permissions": ["public"]
