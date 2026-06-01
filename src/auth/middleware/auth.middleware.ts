@@ -105,11 +105,15 @@ export class AuthMiddleware implements NestMiddleware {
 
     // Check if route is public
     if (rule.permissions.includes('public')) {
+      // Guest self-service routes still receive Bearer tokens from the web portal.
+      // Attach req.user when the token is valid so the proxy can forward X-AOAP-SUB.
+      await this.tryAttachUserFromBearer(req);
       console.log(`[RBAC] Route is public. Allowing access.`);
       this.logger.log(`Public route accessed`, this.context, {
         method: req.method,
         path: requestPathInService,
         serviceName: routeConfig.serviceName,
+        hasUser: Boolean(req.user?.sub),
       });
       return next();
     }
@@ -284,6 +288,24 @@ export class AuthMiddleware implements NestMiddleware {
     });
 
     next();
+  }
+
+  /**
+   * On public routes, optionally validate Bearer JWT without rejecting the request.
+   */
+  private async tryAttachUserFromBearer(req: Request): Promise<void> {
+    const authHeader = req.headers.authorization;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return;
+    }
+
+    const token = authHeader.split(' ')[1];
+    try {
+      const payload = await this.jwtService.verifyAsync(token);
+      req.user = payload;
+    } catch {
+      // Invalid or expired token — leave anonymous; downstream may still decode Bearer.
+    }
   }
 
   /**

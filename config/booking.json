@@ -15,6 +15,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/booking/my-active-upcoming-booking-codes",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/booking/payment/process",
     "permissions": ["public"]
@@ -50,21 +55,6 @@
     "permissions": ["public"]
   },
   {
-    "method": "POST",
-    "route": "/api/booking/special-requests",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/special-requests/:bookingCode",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/booking/booking-requests",
-    "permissions": ["public"]
-  },
-  {
     "method": "GET",
     "route": "/api/booking-requests",
     "permissions": ["public"]
@@ -72,6 +62,11 @@
   {
     "method": "GET",
     "route": "/api/booking/guest/:guestId/active-upcoming-bookings",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking/guest/:guestId/active-upcoming-booking-codes",
     "permissions": ["public"]
   },
   {
@@ -544,7 +539,6 @@
     "route": "/api/master/catalog/product-price-matrices/export",
     "permissions": ["public"]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupons",
@@ -575,7 +569,6 @@
     "route": "/api/coupons/promo-coupons/:id",
     "permissions": ["public"]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupon-applicability",
@@ -601,7 +594,6 @@
     "route": "/api/coupons/promo-coupon-applicability/:id",
     "permissions": ["public"]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupon-rules",
@@ -627,7 +619,6 @@
     "route": "/api/coupons/promo-coupon-rules/:id",
     "permissions": ["public"]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-coupon-validity",
@@ -653,7 +644,6 @@
     "route": "/api/coupons/promo-coupon-validity/:id",
     "permissions": ["public"]
   },
-
   {
     "method": "POST",
     "route": "/api/coupons/promo-redemptions",
@@ -1095,6 +1085,16 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/partial-payment/options/:cartId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/partial-payment/calculate-payment",
+    "permissions": ["public"]
+  },
+  {
     "method": "PUT",
     "route": "/api/cart/item",
     "permissions": ["public"]
@@ -1230,6 +1230,13 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/admin/booking/guest/:guestId/bookings",
+    "permissions": [
+      "public"
+    ]
+  },
+  {
     "method": "POST",
     "route": "/api/admin/booking/create-booking",
     "permissions": ["public"]
@@ -1237,6 +1244,26 @@
   {
     "method": "POST",
     "route": "/api/admin/booking/admin-hold",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/admin-hold/:adminHoldBookingId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/admin/booking/admin-hold/:adminHoldBookingId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/history/:bookingId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/history/code/:bookingId",
     "permissions": ["public"]
   },
   {
@@ -1335,6 +1362,66 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/admin/booking/special-requests",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/special-requests",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/special-requests/by-booking-code/:bookingCode",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/special-requests/:id",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/special-requests/:id",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/admin/booking/special-requests/:id",
+    "permissions": ["booking.requests.delete"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/admin/booking/requests",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/requests",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/requests/by-booking-code/:bookingCode",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/admin/booking/requests/:id",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/admin/booking/requests/:id",
+    "permissions": ["booking.requests.update"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/admin/booking/requests/:id",
+    "permissions": ["booking.requests.delete"]
+  },
+  {
     "method": "GET",
     "route": "/api/admin/dashboard",
     "permissions": ["public"]
@@ -1412,6 +1499,11 @@
   {
     "method": "GET",
     "route": "/api/booking-requests",
+    "permissions": ["booking.requests.read"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/booking-requests/by-booking-code/:bookingCode",
     "permissions": ["booking.requests.read"]
   },
   {
