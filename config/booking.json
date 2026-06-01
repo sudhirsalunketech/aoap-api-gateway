@@ -56,6 +56,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/booking/:guestId/current-booking",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking-requests",
     "permissions": ["public"]
   },
