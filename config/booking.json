@@ -1055,6 +1055,16 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/partial-payment/options/:cartId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/partial-payment/calculate-payment",
+    "permissions": ["public"]
+  },
+  {
     "method": "PUT",
     "route": "/api/cart/item",
     "permissions": ["public"]
