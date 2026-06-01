@@ -266,6 +266,36 @@
   },
   {
     "method": "GET",
+    "route": "/api/master/activities/addons/list",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/activities/addons/details/:addonId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/addons/cart",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/addons/booking/cart",
+    "permissions": ["admin"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/activities/addons/cart/:cartItemId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/activities/addons/cart/:cartItemId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/master/catalog/categories",
     "permissions": ["public"]
   },
