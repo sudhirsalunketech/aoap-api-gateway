@@ -56,6 +56,10 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/partial-payment",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/master/static-pages",
     "serviceName": "booking"
   },
