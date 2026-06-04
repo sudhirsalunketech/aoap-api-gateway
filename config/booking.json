@@ -277,7 +277,7 @@
   {
     "method": "POST",
     "route": "/api/master/activities/addons/booking/cart",
-    "permissions": ["admin"]
+    "permissions": ["public"]
   },
   {
     "method": "PUT",
