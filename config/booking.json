@@ -56,6 +56,11 @@
   },
   {
     "method": "GET",
+    "route": "/api/booking/:guestId/current-booking",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/booking-requests",
     "permissions": ["public"]
   },
@@ -1086,7 +1091,7 @@
   },
   {
     "method": "GET",
-    "route": "/api/partial-payment/options/:cartId",
+    "route": "/api/carts/:cartId/partial-payment-rules",  
     "permissions": ["public"]
   },
   {
