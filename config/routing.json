@@ -24,6 +24,10 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/campaigns",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/events",
     "serviceName": "booking"
   },
