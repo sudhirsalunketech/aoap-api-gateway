@@ -1176,6 +1176,16 @@
   },
   {
     "method": "GET",
+    "route": "/api/cart/:cartId/unit-availability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/cart/:cartId/count",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/cart/:cartId",
     "permissions": ["public"]
   },
