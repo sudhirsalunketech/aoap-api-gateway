@@ -35,6 +35,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/booking/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/booking/public-details/:bookingCode",
     "permissions": ["public"]
