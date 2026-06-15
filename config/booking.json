@@ -35,6 +35,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/booking/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/booking/public-details/:bookingCode",
     "permissions": ["public"]
@@ -1172,6 +1177,16 @@
   {
     "method": "DELETE",
     "route": "/api/cart/item",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/cart/:cartId/unit-availability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/cart/:cartId/count",
     "permissions": ["public"]
   },
   {
