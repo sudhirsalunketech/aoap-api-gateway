@@ -885,6 +885,16 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/catalog/products/list",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/units/list",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/catalog/basic-info",
     "permissions": ["public"]
