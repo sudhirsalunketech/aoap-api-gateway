@@ -51,6 +51,10 @@
     "path": "/api/master/activity-staff-mapping",
     "serviceName": "booking"
   },
+    {
+    "path": "/api/master/addons",
+    "serviceName": "booking"
+  },
   {
     "path": "/api/master/catalog",
     "serviceName": "booking"
