@@ -335,58 +335,33 @@
     "permissions": ["public"]
   },
   {
-    "method": "POST",
-    "route": "/api/master/addons",
+    "method": "GET",
+    "route": "/api/master/activities/addons/list",
     "permissions": ["public"]
   },
   {
     "method": "GET",
-    "route": "/api/master/addons",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/master/addons/:id",
-    "permissions": ["public"]
-  },
-  {
-    "method": "PUT",
-    "route": "/api/master/addons/:id",
-    "permissions": ["public"]
-  },
-  {
-    "method": "DELETE",
-    "route": "/api/master/addons/:id",
-    "permissions": ["public"]
-  },
-  {
-    "method": "PUT",
-    "route": "/api/master/addons/restore/:id",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/master/addons/activities-addons/list",
-    "permissions": ["public"]
-  },
-  {
-    "method": "GET",
-    "route": "/api/master/addons/activities-addons/:addonId",
+    "route": "/api/master/activities/addons/details/:addonId",
     "permissions": ["public"]
   },
   {
     "method": "POST",
-    "route": "/api/master/addons/add-to-cart",
+    "route": "/api/master/activities/addons/cart",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/activities/addons/booking/cart",
     "permissions": ["public"]
   },
   {
     "method": "PUT",
-    "route": "/api/master/addons/cart/:cartItemId",
+    "route": "/api/master/activities/addons/cart/:cartItemId",
     "permissions": ["public"]
   },
   {
     "method": "DELETE",
-    "route": "/api/master/addons/cart/:cartItemId",
+    "route": "/api/master/activities/addons/cart/:cartItemId",
     "permissions": ["public"]
   },
   {
