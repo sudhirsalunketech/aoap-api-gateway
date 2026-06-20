@@ -1021,6 +1021,31 @@
   },
   {
     "method": "POST",
+    "route": "/api/catalog/guest-check-in-waiver",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/guest-check-in-waiver/guest/:bookingGuestId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/catalog/guest-check-in-waiver/:recordId/check-in",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/catalog/guest-check-in-waiver/:recordId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/catalog/guest-check-in-waiver/:recordId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
     "route": "/api/pricing/product-pricing",
     "permissions": ["public"]
   },
@@ -1032,6 +1057,11 @@
   {
     "method": "GET",
     "route": "/api/pricing/detailed-bulk-product-pricing",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/calendar-availability/product",
     "permissions": ["public"]
   },
   {
@@ -1552,37 +1582,37 @@
   {
     "method": "GET",
     "route": "/api/admin/front-desk/arrivals",
-    "permissions": ["public"]
+    "permissions": ["booking.requests.read"]
   },
   {
     "method": "GET",
     "route": "/api/admin/front-desk/departures",
-    "permissions": ["public"]
+    "permissions": ["booking.requests.read"]
   },
   {
     "method": "GET",
     "route": "/api/admin/front-desk/who-is-in-the-park",
-    "permissions": ["public"]
+    "permissions": ["booking.requests.read"]
   },
   {
     "method": "PUT",
     "route": "/api/admin/front-desk/update-status",
-    "permissions": ["public"]
+    "permissions": ["booking.requests.update"]
   },
   {
     "method": "POST",
     "route": "/api/admin/front-desk/arrivals/export",
-    "permissions": ["public"]
+    "permissions": ["booking.requests.read"]
   },
   {
     "method": "POST",
     "route": "/api/admin/front-desk/departures/export",
-    "permissions": ["public"]
+    "permissions": ["booking.requests.read"]
   },
   {
     "method": "POST",
     "route": "/api/admin/front-desk/who-is-in-the-park/export",
-    "permissions": ["public"]
+    "permissions": ["booking.requests.read"]
   },
   {
     "method": "GET",
