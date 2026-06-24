@@ -335,6 +335,31 @@
     "permissions": ["public"]
   },
   {
+    "method": "GET",
+    "route": "/api/master/addons/activities-addons/list",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/addons/activities-addons/:addonId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/master/addons/add-to-cart",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PUT",
+    "route": "/api/master/addons/cart/:cartItemId",
+    "permissions": ["public"]
+  },
+  {
+    "method": "DELETE",
+    "route": "/api/master/addons/cart/:cartItemId",
+    "permissions": ["public"]
+  },
+  {
     "method": "POST",
     "route": "/api/master/addons",
     "permissions": ["public"]
