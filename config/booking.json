@@ -345,18 +345,8 @@
     "permissions": ["public"]
   },
   {
-    "method": "GET",
-    "route": "/api/master/addons/:id",
-    "permissions": ["public"]
-  },
-  {
-    "method": "PUT",
-    "route": "/api/master/addons/:id",
-    "permissions": ["public"]
-  },
-  {
-    "method": "DELETE",
-    "route": "/api/master/addons/:id",
+    "method": "PATCH",
+    "route": "/api/master/addons/images",
     "permissions": ["public"]
   },
   {
@@ -365,28 +355,23 @@
     "permissions": ["public"]
   },
   {
-    "method": "GET",
-    "route": "/api/master/addons/activities-addons/list",
+    "method": "PUT",
+    "route": "/api/master/addons/:id/publish",
     "permissions": ["public"]
   },
   {
     "method": "GET",
-    "route": "/api/master/addons/activities-addons/:addonId",
-    "permissions": ["public"]
-  },
-  {
-    "method": "POST",
-    "route": "/api/master/addons/add-to-cart",
+    "route": "/api/master/addons/:id",
     "permissions": ["public"]
   },
   {
     "method": "PUT",
-    "route": "/api/master/addons/cart/:cartItemId",
+    "route": "/api/master/addons/:id",
     "permissions": ["public"]
   },
   {
     "method": "DELETE",
-    "route": "/api/master/addons/cart/:cartItemId",
+    "route": "/api/master/addons/:id",
     "permissions": ["public"]
   },
   {
