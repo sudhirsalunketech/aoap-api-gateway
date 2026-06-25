@@ -160,6 +160,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/events/export",
+    "permissions": ["authenticated"]
+  },
+  {
     "method": "GET",
     "route": "/api/events/:id",
     "permissions": ["public"]
