@@ -375,6 +375,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "DELETE",
+    "route": "/api/master/addons/images",
+    "permissions": ["public"]
+  },
+  {
     "method": "PUT",
     "route": "/api/master/addons/restore/:id",
     "permissions": ["public"]
@@ -1257,6 +1262,11 @@
   {
     "method": "GET",
     "route": "/api/cart/:cartId/unit-availability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/cart/:cartId/pricing-comparison",
     "permissions": ["public"]
   },
   {
