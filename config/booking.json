@@ -681,6 +681,186 @@
   },
   {
     "method": "GET",
+    "route": "/api/coupons/promo-coupons/generate-code",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons/offer-type-options",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/steps/complete",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/steps/basic-details",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/steps/offer",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/basic-details",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/offer-type",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/eligibility-rules",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/usage-limits",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/offer",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/validity",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/rules",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/applicability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps/settings",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons/:id/steps/progress",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/steps",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/wizard",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/wizard/steps/basic-details",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/wizard/steps/offer",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/basic-details",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/offer-type",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/eligibility-rules",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/usage-limits",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/offer",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/validity",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/rules",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/applicability",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard/steps/settings",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons/:id/wizard/progress",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/validate",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/apply",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons/analytics",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/:id/clone",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/coupons/promo-coupons/:id/full",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/:id/publish",
+    "permissions": ["public"]
+  },
+  {
+    "method": "PATCH",
+    "route": "/api/coupons/promo-coupons/:id/wizard",
+    "permissions": ["public"]
+  },
+  {
+    "method": "GET",
     "route": "/api/coupons/promo-coupons/:id",
     "permissions": ["public"]
   },
@@ -777,6 +957,11 @@
   {
     "method": "GET",
     "route": "/api/coupons/promo-redemptions",
+    "permissions": ["public"]
+  },
+  {
+    "method": "POST",
+    "route": "/api/coupons/promo-redemptions/:id/reverse",
     "permissions": ["public"]
   },
   {
