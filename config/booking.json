@@ -435,6 +435,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "PUT",
+    "route": "/api/master/catalog/categories/restore/:id",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/master/catalog/sub-categories",
     "permissions": ["public"]
@@ -1183,6 +1188,11 @@
     "method": "POST",
     "route": "/api/master/system-config",
     "permissions": ["public"]
+  },
+  {
+    "method": "GET",
+    "route": "/api/master/dropdown-list",
+    "permissions": ["authenticated"]
   },
   {
     "method": "GET",
