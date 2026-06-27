@@ -80,6 +80,10 @@
     "serviceName": "booking"
   },
   {
+    "path": "/api/master/dropdown-list",
+    "serviceName": "booking"
+  },
+  {
     "path": "/api/master/system-config",
     "serviceName": "booking"
   },
