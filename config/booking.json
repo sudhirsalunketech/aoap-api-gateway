@@ -675,6 +675,11 @@
     "permissions": ["public"]
   },
   {
+    "method": "POST",
+    "route": "/api/coupons/promo-coupons/export",
+    "permissions": ["public"]
+  },
+  {
     "method": "GET",
     "route": "/api/coupons/promo-coupons/all",
     "permissions": ["public"]
