@@ -1160,26 +1160,6 @@
     "permissions": ["public"]
   },
   {
-    "method": "GET",
-    "route": "/api/catalog/catalog-images",
-    "permissions": ["public"]
-  },
-  {
-    "method": "PUT",
-    "route": "/api/catalog/catalog-images",
-    "permissions": ["public"]
-  },
-  {
-    "method": "POST",
-    "route": "/api/catalog/catalog-images/upload",
-    "permissions": ["public"]
-  },
-  {
-    "method": "DELETE",
-    "route": "/api/catalog/catalog-images/:mediaId",
-    "permissions": ["public"]
-  },
-  {
     "method": "PATCH",
     "route": "/api/catalog/images",
     "permissions": ["public"]
